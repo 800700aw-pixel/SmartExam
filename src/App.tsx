@@ -20,6 +20,9 @@ import { TestRunner } from './components/TestRunner';
 import { TestResultView } from './components/TestResultView';
 import { ExamPortalView } from './components/ExamPortalView';
 import { AdminPaidKeysManager } from './components/AdminPaidKeysManager';
+import { AdminLoginModal } from './components/AdminLoginModal';
+import { AdminSecuritySettings } from './components/AdminSecuritySettings';
+import { AdminAuthService } from './services/adminAuth';
 import { GeneratedCBTExam } from './services/cbtEngine';
 
 import { LanguageCode, UserRole, PracticeMode, TestAttempt } from './types';
@@ -47,7 +50,10 @@ export default function App() {
   const [currentTab, setCurrentTab] = useState<string>('dashboard');
   const [selectedExamId, setSelectedExamId] = useState<string>('exam_shi');
   const [language, setLanguage] = useState<LanguageCode>('en');
-  const [role, setRole] = useState<UserRole>('student');
+  const [role, setRole] = useState<UserRole>(() =>
+    AdminAuthService.isAdminAuthenticated() ? 'admin' : 'student'
+  );
+  const [isAdminAuthModalOpen, setIsAdminAuthModalOpen] = useState<boolean>(false);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [isOnline, setIsOnline] = useState<boolean>(true);
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -77,6 +83,22 @@ export default function App() {
   const [isAiGenerating, setIsAiGenerating] = useState<boolean>(false);
   const [aiGenSuccessMsg, setAiGenSuccessMsg] = useState<string | null>(null);
 
+  // Keyboard shortcut listener for Staff/Admin Access (Alt + A)
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.altKey && e.key.toLowerCase() === 'a') || (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a')) {
+        e.preventDefault();
+        if (role === 'admin') {
+          handleAdminLogout();
+        } else {
+          setIsAdminAuthModalOpen(true);
+        }
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [role]);
+
   // Sync theme class on <html>
   useEffect(() => {
     if (theme === 'dark') {
@@ -100,14 +122,36 @@ export default function App() {
     };
   }, []);
 
-  const handleRoleToggle = () => {
-    const newRole = role === 'student' ? 'admin' : 'student';
-    setRole(newRole);
-    if (newRole === 'admin') {
-      setCurrentTab('admin_dashboard');
-    } else {
+  const handleAdminLogout = () => {
+    AdminAuthService.logout();
+    setRole('student');
+    if (currentTab.startsWith('admin_')) {
       setCurrentTab('dashboard');
     }
+  };
+
+  const handleRoleToggle = () => {
+    if (role === 'admin') {
+      handleAdminLogout();
+    } else {
+      setIsAdminAuthModalOpen(true);
+    }
+  };
+
+  const handleAdminLoginSuccess = () => {
+    setRole('admin');
+    setCurrentTab('admin_dashboard');
+  };
+
+  const handleSelectTab = (tab: string) => {
+    if (tab.startsWith('admin_')) {
+      if (!AdminAuthService.isAdminAuthenticated()) {
+        setIsAdminAuthModalOpen(true);
+        return;
+      }
+    }
+    setCurrentTab(tab);
+    setIsMobileMenuOpen(false);
   };
 
   const handleStartPractice = (config: any) => {
@@ -210,12 +254,11 @@ export default function App() {
         {/* Desktop Sidebar */}
         <DesktopSidebar
           currentTab={currentTab}
-          onSelectTab={(tab) => {
-            setCurrentTab(tab);
-            setIsMobileMenuOpen(false);
-          }}
+          onSelectTab={handleSelectTab}
           language={language}
           role={role}
+          onOpenAdminLogin={() => setIsAdminAuthModalOpen(true)}
+          onLogoutAdmin={handleAdminLogout}
         />
 
         {/* Mobile Drawer Navigation if Open */}
@@ -225,12 +268,11 @@ export default function App() {
               <h3 className="font-serif font-bold text-lg mb-3 text-[var(--bark)]">Navigation</h3>
               <DesktopSidebar
                 currentTab={currentTab}
-                onSelectTab={(tab) => {
-                  setCurrentTab(tab);
-                  setIsMobileMenuOpen(false);
-                }}
+                onSelectTab={handleSelectTab}
                 language={language}
                 role={role}
+                onOpenAdminLogin={() => setIsAdminAuthModalOpen(true)}
+                onLogoutAdmin={handleAdminLogout}
               />
             </div>
           </div>
@@ -335,7 +377,10 @@ export default function App() {
               )}
 
               {(currentTab === 'test_history' || currentTab === 'profile') && (
-                <UserProfileView language={language} />
+                <UserProfileView
+                  language={language}
+                  onOpenAdminLogin={() => setIsAdminAuthModalOpen(true)}
+                />
               )}
             </>
           )}
@@ -407,6 +452,9 @@ export default function App() {
 
                   {/* SHI Paid CBT Key & Price Manager */}
                   <AdminPaidKeysManager />
+
+                  {/* Admin Master Password & Session Security Settings */}
+                  <AdminSecuritySettings onLogout={handleAdminLogout} />
                 </div>
               )}
 
@@ -606,12 +654,17 @@ export default function App() {
 
       <MobileBottomNav
         currentTab={currentTab}
-        onSelectTab={(tab) => {
-          setCurrentTab(tab);
-          setIsMobileMenuOpen(false);
-        }}
+        onSelectTab={handleSelectTab}
         language={language}
-        role={role}
+        onOpenMoreDrawer={() => setIsMobileMenuOpen(true)}
+      />
+
+      {/* Secure Admin Portal Login Modal */}
+      <AdminLoginModal
+        isOpen={isAdminAuthModalOpen}
+        onClose={() => setIsAdminAuthModalOpen(false)}
+        onSuccess={handleAdminLoginSuccess}
+        language={language}
       />
     </div>
   );

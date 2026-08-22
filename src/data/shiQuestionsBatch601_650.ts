@@ -15,7 +15,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'd',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Umrah is the lesser pilgrimage comprising Ihram, Tawaaf around the Kaaba, Sa\'ee between Safa and Marwa, and Halaq/Qasar.',
     difficulty: 'easy',
     translations: {
@@ -56,7 +56,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'd',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Sa\'ee must always commence at Mount Safa and conclude the 7th circuit at Mount Marwa.',
     difficulty: 'easy',
     translations: {
@@ -97,7 +97,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'd',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Tawaaf is the ritual circumambulation of the Kaaba in 7 complete anti-clockwise circuits.',
     difficulty: 'easy',
     translations: {
@@ -138,7 +138,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Ramal is the Sunnah practice of men walking proudly and swiftly in the initial three circuits of a Tawaaf that is followed by Sa\'ee.',
     difficulty: 'easy',
     translations: {
@@ -179,7 +179,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Pilgrims must lodge an immediate tracing request with their airline bag tags at the IHPO Branch Office / Misplaced Baggage Cell.',
     difficulty: 'easy',
     translations: {
@@ -220,7 +220,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Misplaced Baggage Cell operating under IHPO (CGI Jeddah) handles luggage tracking at Jeddah/Madinah airports and central distribution centers.',
     difficulty: 'easy',
     translations: {
@@ -261,7 +261,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Pilgrims buying gifts and dates must use licensed cargo forwarding agencies well ahead of departure to avoid check-in rejection at airport terminals.',
     difficulty: 'easy',
     translations: {
@@ -302,7 +302,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Carrying large cash amounts or valuable jewelry in Haram courtyards and markets attracts pickpockets and theft risks. Valuables should be locked safely.',
     difficulty: 'easy',
     translations: {
@@ -343,7 +343,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Saudi customs and cybercrime laws strictly prohibit offensive, immoral, or politically sensitive media. Mobile devices are subject to screening at ports of entry.',
     difficulty: 'easy',
     translations: {
@@ -384,7 +384,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'For acute emergencies, pilgrims can contact their local CGI Branch Dispensary, IHPO ambulance helpline, or the Saudi Red Crescent ambulance (997).',
     difficulty: 'easy',
     translations: {
@@ -425,7 +425,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'A balanced, easily digestible diet with plenty of fluids prevents dehydration, gastroenteritis, and heat exhaustion.',
     difficulty: 'easy',
     translations: {
@@ -466,7 +466,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Pilgrims must wear their official Nusuk/Haj ID card and wristband at all times while keeping passport photocopies securely accessible.',
     difficulty: 'easy',
     translations: {
@@ -507,7 +507,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Saudi law imposes capital punishment for drug trafficking. Pilgrims must never accept unverified luggage or parcels from acquaintances or strangers.',
     difficulty: 'easy',
     translations: {
@@ -548,7 +548,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'd',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The IHPO Lost & Found Cell coordinates with CCTV monitoring, field task forces, Saudi hospitals, and police to locate missing pilgrims.',
     difficulty: 'easy',
     translations: {
@@ -589,7 +589,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Pilgrims should use official metered/licensed green/yellow taxis or ride-hailing apps (Uber, Careem), travel in groups of 2-4, and negotiate or verify fares prior to boarding.',
     difficulty: 'easy',
     translations: {
@@ -630,7 +630,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'In Saudi Arabia, vehicles drive on the RIGHT side of the road (opposite to India\'s left-hand traffic). Pilgrims must look left then right before crossing roads.',
     difficulty: 'easy',
     translations: {
@@ -671,7 +671,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Switching off electrical appliances and locking doors prevents fire hazards (especially from immersion rods/cooking coils) and theft.',
     difficulty: 'easy',
     translations: {
@@ -712,7 +712,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Saudi authorities strictly prohibit filming, selfies, and political/commercial banners inside the two Holy Mosques to preserve sanctity and security.',
     difficulty: 'easy',
     translations: {
@@ -753,7 +753,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Safekeeping extra foreign exchange or jewelry in registered building safes / Moallim lockers against written receipts prevents loss during Mashaer days.',
     difficulty: 'easy',
     translations: {
@@ -794,7 +794,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Pilgrims have the right to consular protection. They should show their Haj ID card and request the officer to contact the CGI Jeddah Control Room / Haj Mission.',
     difficulty: 'easy',
     translations: {
@@ -835,7 +835,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Makkah has hundreds of identical looking towers. Remembering the building number, bus stop name, and geographic landmarks ensures pilgrims can return safely.',
     difficulty: 'easy',
     translations: {
@@ -876,7 +876,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Scammers frequently target pilgrims with fake discount Qurbani coupons and cash lottery messages. Such scams must be reported to the IHPO helpline.',
     difficulty: 'easy',
     translations: {
@@ -917,7 +917,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Quran commands: "There is no obscenity (Rafath), no wickedness (Fusooq), and no quarreling (Jidal) during Haj" (Surah Al-Baqarah: 197).',
     difficulty: 'easy',
     translations: {
@@ -958,7 +958,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Under the bilateral Haj air charter agreement, each pilgrim is handed a certified 5-liter Zamzam can upon arrival at their destination airport in India; packing loose cans damages aircraft cargo.',
     difficulty: 'easy',
     translations: {
@@ -999,7 +999,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'HCoI arranges dedicated round-the-clock AC shuttle buses with designated terminal stations (Kudai, Mahbas Jin, Ajyad) to transport Azizia pilgrims to Haram Sharif.',
     difficulty: 'easy',
     translations: {
@@ -1040,7 +1040,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Free medical consultations, diagnostic tests, and pharmaceuticals are provided across all sector dispensaries and main hospitals by the Indian Haj Medical Mission.',
     difficulty: 'easy',
     translations: {
@@ -1081,7 +1081,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Noting down the exact Haram gate of entry/exit (e.g. King Abdulaziz Gate, King Fahd Gate) and terminal bus route code ensures effortless return navigation.',
     difficulty: 'easy',
     translations: {
@@ -1122,7 +1122,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Drinking clean water, washing hands, and avoiding stale food stalls are vital to prevent bacterial gastroenteritis and foodborne infections.',
     difficulty: 'easy',
     translations: {
@@ -1163,7 +1163,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Building notice boards are updated daily with critical circulars regarding Mashaer movement, Ziyarat tours, flight rescheduling, and baggage collection.',
     difficulty: 'easy',
     translations: {
@@ -1204,7 +1204,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'd',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Buildings in Makkah are 10-25 stories high. Prioritizing the infirm for lifts prevents medical crises and prevents lift entrapments.',
     difficulty: 'easy',
     translations: {
@@ -1245,7 +1245,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Carrying large buckets, heating coils, or domestic cooking hardware creates baggage overweight issues, fire hazards, and violations of airline/Saudi safety norms.',
     difficulty: 'easy',
     translations: {
@@ -1286,7 +1286,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Leaving copies of passports, visas, insurance, and medical files at home ensures that replacement emergency travel documents (Emergency Certificates) can be expedited by CGI.',
     difficulty: 'easy',
     translations: {
@@ -1327,7 +1327,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Concealed body pouches worn inside the Ihram/clothes combined with locker storage prevent snatching in congested pilgrim corridors.',
     difficulty: 'easy',
     translations: {
@@ -1368,7 +1368,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Deceased pilgrims are given dignified Islamic burials in holy cemeteries (Jannatul Ma\'la or Jannatul Baqi) following medical death certification and CGI/next-of-kin clearance.',
     difficulty: 'easy',
     translations: {
@@ -1409,7 +1409,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'MoHFW is responsible for deputing qualified doctors, nursing officers, pharmacists, ensuring mandatory vaccinations in India, and supplying quality pharmaceuticals to Saudi dispensaries.',
     difficulty: 'easy',
     translations: {
@@ -1450,7 +1450,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Selected pilgrims must undergo mandatory clinical check-ups by authorized district medical officers certifying they are free from severe terminal illnesses or communicable diseases.',
     difficulty: 'easy',
     translations: {
@@ -1491,7 +1491,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Saudi MoH health requirements strictly mandate Quadrivalent Meningococcal Meningitis vaccine (ACYW135) issued within 3 years/10 days prior, Seasonal Influenza vaccine, and OPV drops.',
     difficulty: 'easy',
     translations: {
@@ -1532,7 +1532,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Consulate General of India sets up 10 sector branch dispensaries plus a main central hospital in Makkah to provide round-the-clock medical care for pilgrims.',
     difficulty: 'easy',
     translations: {
@@ -1573,7 +1573,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'In Madinah, CGI establishes a central hospital (with emergency triage, IPD beds, lab, ECG) and sector branch dispensaries near Markazia to cater to Indian pilgrims.',
     difficulty: 'easy',
     translations: {
@@ -1614,7 +1614,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'CGI Jeddah functions as the operational backbone in Saudi Arabia, managing IHPO, deploying deputationists, leasing buildings, overseeing transport, and resolving all pilgrim grievances.',
     difficulty: 'easy',
     translations: {
@@ -1655,7 +1655,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Coordination Desk acts as the central command node synchronizing communication, duty rosters, inter-branch requests, death documentation, and Moallim coordination.',
     difficulty: 'easy',
     translations: {
@@ -1696,7 +1696,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Madinah Movement Desk coordinates the seamless transit of thousands of pilgrims daily between Makkah and Madinah via Naqaba buses and Haramain High-Speed Railway.',
     difficulty: 'easy',
     translations: {
@@ -1737,7 +1737,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The 24x7 Helpline (toll-free 800-series) and Haj Suvidha App provide real-time grievance logging, GPS location tracking, hospital lookups, and immediate task force dispatch.',
     difficulty: 'easy',
     translations: {
@@ -1778,7 +1778,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Under current policy and Saudi regulations, women aged 45 and above can apply in the LWM category (Ladies without Mehram) and are grouped in dedicated all-female covers.',
     difficulty: 'easy',
     translations: {
@@ -1819,7 +1819,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Divyangjan pilgrims or those with severe physical/visual disabilities must have a designated blood relative/companion in the same cover to provide personal assistance.',
     difficulty: 'easy',
     translations: {
@@ -1860,7 +1860,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Buildings leased by the Indian Haj Mission in both Makkah and Madinah must comply with accessibility norms, including ramp entrances, spacious lifts, and accessible washrooms.',
     difficulty: 'easy',
     translations: {
@@ -1901,7 +1901,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Health Card contains medical history, blood group, chronic ailments (diabetes, cardiac history), and barcodes for Meningitis/Flu vaccination tracking.',
     difficulty: 'easy',
     translations: {
@@ -1942,7 +1942,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The main hospitals of the Indian Medical Mission feature digital X-rays, USG sonography, multi-channel ECGs, cardiac monitors, and automated blood analyzers.',
     difficulty: 'easy',
     translations: {
@@ -1983,7 +1983,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'CGI Jeddah posts dedicated Airport Teams at Jeddah and Madinah Haj Terminals 24x7 to resolve biometric mismatches, translate, and oversee baggage loading.',
     difficulty: 'easy',
     translations: {
@@ -2024,7 +2024,7 @@ export const SHI_QUESTIONS_BATCH_601_650: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The IHPO Central Control Room acts as the 24x7 nerve center tracking flight movements, bus convoys, hospital admissions, casualty monitoring, and emergency SOS alerts.',
     difficulty: 'easy',
     translations: {

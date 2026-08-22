@@ -74,9 +74,9 @@ function shuffleArray<T>(arr: T[]): T[] {
 
 /**
  * Generates an official 170-Marks SHI CBT Test matching Circular No. 07 Annexure-III
- * Section A: 35 Fact-based questions (+2 marks, -0.5 penalty = 70 marks)
- * Section B: 25 Situation/Scenario questions (+4 marks, -1.0 penalty = 100 marks)
- * Total: 60 questions, 170 marks, 120 minutes
+ * Section A: 35 Fact-based questions (+2 marks each, No negative marking = 70 marks)
+ * Section B: 25 Situation/Scenario questions (+4 marks each, No negative marking = 100 marks)
+ * Total: 60 questions, 170 marks, 120 minutes | No Negative Marking
  */
 export function generateOfficialSHICBTTest(): GeneratedCBTExam {
   // 1. Separate Scenario vs Fact pool
@@ -106,21 +106,21 @@ export function generateOfficialSHICBTTest(): GeneratedCBTExam {
   const scenarioPool = Array.from(scenarioMap.values());
   const factPool = ALL_SHI_PART1_QUESTIONS.filter((q) => !scenarioMap.has(q.id));
 
-  // 2. Randomly select 35 Fact questions
+  // 2. Randomly select 35 Fact questions (No negative marking)
   const shuffledFacts = shuffleArray(factPool);
-  const selectedFacts = shuffledFacts.slice(0, 35).map((q, idx) => ({
+  const selectedFacts = shuffledFacts.slice(0, 35).map((q) => ({
     ...q,
     marks: 2,
-    negative_marks: 0.5,
+    negative_marks: 0,
     paper_id: 'paper_shi_cbt_1',
   }));
 
-  // 3. Randomly select 25 Scenario questions
+  // 3. Randomly select 25 Scenario questions (No negative marking)
   const shuffledScenarios = shuffleArray(scenarioPool);
-  const selectedScenarios = shuffledScenarios.slice(0, 25).map((q, idx) => ({
+  const selectedScenarios = shuffledScenarios.slice(0, 25).map((q) => ({
     ...q,
     marks: 4,
-    negative_marks: 1.0,
+    negative_marks: 0,
     paper_id: 'paper_shi_cbt_1',
   }));
 
@@ -133,11 +133,11 @@ export function generateOfficialSHICBTTest(): GeneratedCBTExam {
     exam_id: 'exam_shi',
     paper_id: 'paper_shi_cbt_1',
     description:
-      'Official Computer-Based Test formatted strictly as per Haj Committee of India Circular No. 07 (Annexure-III). Total 60 Questions | 170 Marks | 120 Minutes. Section A (35 Fact Questions @ 2 Marks, -0.5 Neg), Section B (25 Case Scenarios @ 4 Marks, -1.0 Neg).',
+      'Official Computer-Based Test formatted strictly as per Haj Committee of India Circular No. 07 (Annexure-III). Total 60 Questions | 170 Marks | 120 Minutes | No Negative Marking. Section A (35 Fact Questions @ 2 Marks each), Section B (25 Case Scenarios @ 4 Marks each).',
     duration_minutes: 120,
     total_questions: 60,
     marks_per_question: 2, // Dynamic per section
-    negative_marks: 0.5,
+    negative_marks: 0,
     passing_marks: 85, // 50% passing threshold
     question_selection_type: 'random',
     question_ids: finalQuestions.map((q) => q.id),
@@ -145,7 +145,7 @@ export function generateOfficialSHICBTTest(): GeneratedCBTExam {
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
     instructions:
-      'Official CBT Exam Instructions:\n1. Total Duration: 120 Minutes.\n2. Total Questions: 60 (Section A: 35 Fact-based @ +2/-0.5 marks; Section B: 25 Scenario-based @ +4/-1.0 marks).\n3. Total Marks: 170 Marks.\n4. You can switch between sections at any time during the test.\n5. Real-time question palette indicates Answered (Green), Marked for Review (Purple/Yellow), Not Answered (Red), and Not Visited (Grey).\n6. Bilingual and full Urdu (RTL) views available.',
+      'Official CBT Exam Instructions:\n1. Total Duration: 120 Minutes.\n2. Total Questions: 60 (Section A: 35 Fact-based @ +2 marks; Section B: 25 Scenario-based @ +4 marks).\n3. Total Marks: 170 Marks.\n4. No Negative Marking: There is NO penalty for incorrect answers.\n5. You can switch between sections at any time during the test.\n6. Real-time question palette indicates Answered (Green), Marked for Review (Purple/Yellow), Not Answered (Red), and Not Visited (Grey).\n7. Bilingual and full Urdu (RTL) views available.',
   };
 
   const sectionA: CBTSectionInfo = {
@@ -155,7 +155,7 @@ export function generateOfficialSHICBTTest(): GeneratedCBTExam {
     type: 'fact',
     questionCount: 35,
     marksPerQuestion: 2,
-    negativeMarksPerQuestion: 0.5,
+    negativeMarksPerQuestion: 0,
     totalSectionMarks: 70,
     startIndex: 0,
     endIndex: 34,
@@ -168,7 +168,7 @@ export function generateOfficialSHICBTTest(): GeneratedCBTExam {
     type: 'scenario',
     questionCount: 25,
     marksPerQuestion: 4,
-    negativeMarksPerQuestion: 1.0,
+    negativeMarksPerQuestion: 0,
     totalSectionMarks: 100,
     startIndex: 35,
     endIndex: 59,

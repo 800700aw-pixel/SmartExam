@@ -1348,7 +1348,7 @@ export const ExamPortalView: React.FC<ExamPortalViewProps> = ({
                   HCoI State Haj Inspector (SHI) Selection CBT (170 Marks)
                 </h3>
                 <p className="text-xs text-[var(--bark-muted)]">
-                  Section A: 35 Fact-based Questions (70 Marks @ +2, -0.5) • Section B: 25 Situation Scenarios (100 Marks @ +4, -1.0)
+                  Section A: 35 Fact-based Questions (70 Marks @ +2, No Negative) • Section B: 25 Situation Scenarios (100 Marks @ +4, No Negative)
                 </p>
               </div>
 
@@ -1386,11 +1386,11 @@ export const ExamPortalView: React.FC<ExamPortalViewProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-300/40 dark:border-amber-800/40">
                 <div className="font-bold text-amber-900 dark:text-amber-200">Section A: Fact-Based (35 Qs / 70M)</div>
-                <div className="text-[11px] text-[var(--bark-muted)] mt-0.5">Saudi logistics, rituals, baggage, first aid, Haj Suvidha app (+2, -0.5)</div>
+                <div className="text-[11px] text-[var(--bark-muted)] mt-0.5">Saudi logistics, rituals, baggage, first aid, Haj Suvidha app (+2 Marks | No Negative)</div>
               </div>
               <div className="p-3.5 rounded-xl bg-indigo-500/10 border border-indigo-300/40 dark:border-indigo-800/40">
                 <div className="font-bold text-indigo-900 dark:text-indigo-200">Section B: Case Scenarios (25 Qs / 100M)</div>
-                <div className="text-[11px] text-[var(--bark-muted)] mt-0.5">Pilgrim conflict, emergency response, lost elderly, crowd management (+4, -1.0)</div>
+                <div className="text-[11px] text-[var(--bark-muted)] mt-0.5">Pilgrim conflict, emergency response, lost elderly, crowd management (+4 Marks | No Negative)</div>
               </div>
             </div>
           </div>

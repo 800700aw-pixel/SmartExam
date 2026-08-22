@@ -10,6 +10,7 @@ interface UserProfileViewProps {
   language?: LanguageCode;
   onLanguageChange?: (lang: LanguageCode) => void;
   testAttempts?: TestAttempt[];
+  onOpenAdminLogin?: () => void;
 }
 
 export const UserProfileView: React.FC<UserProfileViewProps> = ({
@@ -19,6 +20,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
   language = 'en',
   onLanguageChange,
   testAttempts = dbStore.getAttempts('user_student_1'),
+  onOpenAdminLogin,
 }) => {
   const safeExams = exams || [];
   const safeAttempts = testAttempts || [];
@@ -85,6 +87,23 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
               <option value="ur">اردو (Urdu RTL)</option>
             </select>
           </div>
+
+          {/* Discreet Staff Portal Button */}
+          {onOpenAdminLogin && (
+            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <div className="text-xs text-slate-500">
+                Are you an exam coordinator or staff?
+              </div>
+              <button
+                type="button"
+                onClick={onOpenAdminLogin}
+                className="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-amber-100 dark:hover:bg-amber-950/50 hover:text-amber-800 dark:hover:text-amber-300 border border-slate-200 dark:border-slate-700 transition flex items-center gap-1.5"
+              >
+                <Shield size={14} />
+                <span>Staff / Admin Login</span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
 

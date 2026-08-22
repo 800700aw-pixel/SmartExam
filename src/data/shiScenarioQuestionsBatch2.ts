@@ -15,7 +15,7 @@ export const SHI_SCENARIO_QUESTIONS_BATCH2: Question[] = [
     option_d: 'Lock the tent and wait until the evening medical round to inform the supervisor.',
     correct_answer: 'a',
     marks: 4,
-    negative_marks: 1.5,
+    negative_marks: 0,
     explanation: 'Most Appropriate Action (Option A - 4 Marks): Severe hypoglycemia requires rapid glucose if conscious, airway protection (recovery position) if unconscious (avoiding aspiration), immediate Indian Medical Mission / Saudi Red Crescent dispatch, and clinical triage based on the pilgrim Health Card.',
     difficulty: 'hard',
     translations: {
@@ -64,7 +64,7 @@ export const SHI_SCENARIO_QUESTIONS_BATCH2: Question[] = [
     option_d: 'Advise the pilgrim to borrow another pilgrim’s passport and Nusuk ID for their return flight.',
     correct_answer: 'a',
     marks: 4,
-    negative_marks: 1.0,
+    negative_marks: 0,
     explanation: 'Most Appropriate Action (Option A - 4 Marks): Consular procedure requires reassuring the pilgrim, pulling digital records from Haj Suvidha / HCoI portal, coordinating with CGI Jeddah for Emergency Travel Documents (EC), and reissuing digital Nusuk credentials.',
     difficulty: 'medium',
     translations: {
@@ -113,7 +113,7 @@ export const SHI_SCENARIO_QUESTIONS_BATCH2: Question[] = [
     option_d: 'Allow the pushing to continue and board the first bus yourself.',
     correct_answer: 'a',
     marks: 4,
-    negative_marks: 1.5,
+    negative_marks: 0,
     explanation: 'Most Appropriate Action (Option A - 4 Marks): Effective crowd control requires halting dynamic surges, establishing dedicated elderly/female priority channels, bilingual megaphone announcements, and orderly staggered bus dispatching.',
     difficulty: 'medium',
     translations: {
@@ -162,7 +162,7 @@ export const SHI_SCENARIO_QUESTIONS_BATCH2: Question[] = [
     option_d: 'Tell them to pay a financial animal penalty (Dam) of 5 sheep immediately.',
     correct_answer: 'a',
     marks: 4,
-    negative_marks: 1.0,
+    negative_marks: 0,
     explanation: 'Most Appropriate Action (Option A - 4 Marks): The Arbaeen (40 prayers in Madinah) is Sunnah/Mustahabb and not a Fard/Wajib requirement of Haj. Relieving undue anxiety and prioritizing health/recovery is essential counseling for inspectors.',
     difficulty: 'easy',
     translations: {
@@ -211,7 +211,7 @@ export const SHI_SCENARIO_QUESTIONS_BATCH2: Question[] = [
     option_d: 'Send a text message asking them to take a taxi to India directly.',
     correct_answer: 'a',
     marks: 4,
-    negative_marks: 1.0,
+    negative_marks: 0,
     explanation: 'Most Appropriate Action (Option A - 4 Marks): GPS tracking on the Haj Suvidha platform enables real-time locating of separated pilgrims. Calling the pilgrim, sharing coordinates with the Indian Lost & Found rescue team, and notifying the central helpline ensures speedy recovery.',
     difficulty: 'easy',
     translations: {
@@ -260,7 +260,7 @@ export const SHI_SCENARIO_QUESTIONS_BATCH2: Question[] = [
     option_d: 'Ignore the weather and go shopping in a commercial mall.',
     correct_answer: 'a',
     marks: 4,
-    negative_marks: 1.0,
+    negative_marks: 0,
     explanation: 'Most Appropriate Action (Option A - 4 Marks): During severe weather events in Makkah/Madinah, Saudi Civil Defence safety warnings must be relayed immediately, restricting outdoor movements to prevent electrocution, flash flooding injuries, or slip-and-fall trauma.',
     difficulty: 'easy',
     translations: {
@@ -309,7 +309,7 @@ export const SHI_SCENARIO_QUESTIONS_BATCH2: Question[] = [
     option_d: 'Tell the pilgrim to handle the matter herself without involving the Mission.',
     correct_answer: 'a',
     marks: 4,
-    negative_marks: 2.0,
+    negative_marks: 0,
     explanation: 'Most Appropriate Action (Option A - 4 Marks): Safeguarding female pilgrims (especially LWM category), providing immediate protection, zero tolerance for unauthorized touts, and escalating legal action via Saudi Shurta and CGI Security is a core mandate.',
     difficulty: 'medium',
     translations: {
@@ -358,7 +358,7 @@ export const SHI_SCENARIO_QUESTIONS_BATCH2: Question[] = [
     option_d: 'Advise the pilgrims to damage the electric boards of adjoining tents.',
     correct_answer: 'a',
     marks: 4,
-    negative_marks: 1.5,
+    negative_marks: 0,
     explanation: 'Most Appropriate Action (Option A - 4 Marks): Inspectors must de-escalate pilgrim distress, demand immediate Maktab engineering repair, provide rapid cooling relief (misting sprays/ice water), and enforce contractual penalty logging.',
     difficulty: 'medium',
     translations: {
@@ -407,7 +407,7 @@ export const SHI_SCENARIO_QUESTIONS_BATCH2: Question[] = [
     option_d: 'Threaten the pilgrim with life imprisonment and extort money from their family in India.',
     correct_answer: 'a',
     marks: 4,
-    negative_marks: 2.0,
+    negative_marks: 0,
     explanation: 'Most Appropriate Action (Option A - 4 Marks): Strict adherence to Saudi narcotics laws and Indian Mission guidelines requires safe clinical surrender to Indian Medical Mission doctors, preventing legal arrest while ensuring legitimate patient healthcare.',
     difficulty: 'medium',
     translations: {
@@ -456,7 +456,7 @@ export const SHI_SCENARIO_QUESTIONS_BATCH2: Question[] = [
     option_d: 'Tell the pilgrim that their Haj is void because they did not collect their own pebbles personally.',
     correct_answer: 'a',
     marks: 4,
-    negative_marks: 1.5,
+    negative_marks: 0,
     explanation: 'Most Appropriate Action (Option A - 4 Marks): In Islamic Shariah, collecting pebbles and physical assistance can be delegated for the infirm/elderly. Inspectors must arrange accessible transport (wheelchair/train) and safeguard vulnerable pilgrims.',
     difficulty: 'easy',
     translations: {

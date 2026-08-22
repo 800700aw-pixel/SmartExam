@@ -164,18 +164,26 @@ export const Header: React.FC<HeaderProps> = ({
             {theme === 'dark' ? <Sun size={17} className="text-amber-400" /> : <Moon size={17} />}
           </button>
 
-          {/* Role Switcher Button */}
-          <button
-            onClick={onRoleToggle}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold shadow-sm transition ${
-              role === 'admin'
-                ? 'bg-amber-600 hover:bg-amber-700 text-white shadow-amber-500/20'
-                : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-indigo-500/20'
-            }`}
-          >
-            {role === 'admin' ? <Shield size={14} /> : <UserCheck size={14} />}
-            <span>{role === 'admin' ? 'Admin Panel' : 'Student Mode'}</span>
-          </button>
+          {/* Role Status / Admin Authentication Control */}
+          {role === 'admin' ? (
+            <button
+              onClick={onRoleToggle}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-sm transition"
+              title="Click to Exit & Lock Admin Hub"
+            >
+              <Shield size={14} />
+              <span>Admin Hub (Exit 🔒)</span>
+            </button>
+          ) : (
+            <button
+              onClick={onRoleToggle}
+              className="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              title="Staff / Admin Portal Access"
+              aria-label="Staff Access"
+            >
+              <Shield size={16} />
+            </button>
+          )}
         </div>
       </div>
     </header>

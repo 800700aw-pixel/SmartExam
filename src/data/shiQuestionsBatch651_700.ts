@@ -15,7 +15,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Coordination Desk',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Aziziya Transport Desk under the CGI / HCoI welfare setup is dedicated to handling all transport and bus logistics complaints for pilgrims housed in the Aziziya category.',
     difficulty: 'easy',
     translations: {
@@ -55,7 +55,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'By contacting airlines directly',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Misplaced Baggage Desk operating at the airport and CGI control centers coordinates with airlines and airport ground handling to trace and deliver lost luggage.',
     difficulty: 'easy',
     translations: {
@@ -95,7 +95,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'It allows online shopping',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Indian Haji Information System app (and Haj Suvidha) provides GPS locational guidance, building numbers, dispensary locations, and emergency navigation for pilgrims.',
     difficulty: 'easy',
     translations: {
@@ -135,7 +135,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Chronic Renal Failure',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Major severe disqualifying or intensively screened conditions explicitly evaluated include Stroke, Chronic Renal Failure (Dialysis), Severe Cardiovascular conditions, and uncontrolled Diabetes, whereas mild/controlled Asthma is not listed as an automatic exclusion.',
     difficulty: 'medium',
     translations: {
@@ -175,7 +175,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'None of the above',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'SHIs, Khadim-ul-Hujjaj, and volunteers provide physical assistance (wheelchairs, navigation, luggage handling, medical escorts) to elderly (65+ and 70+ category) pilgrims.',
     difficulty: 'easy',
     translations: {
@@ -215,7 +215,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'None of the above',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Consulate General of India sets up main Indian medical facilities in Makkah including 40-bedded and 30-bedded hospitals along with extensive branch dispensaries.',
     difficulty: 'medium',
     translations: {
@@ -255,7 +255,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Help Line Desk',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Building Welfare Desk handles room allocation disputes, lift issues, water/electricity shortages, and maintenance complaints in pilgrim buildings.',
     difficulty: 'easy',
     translations: {
@@ -295,7 +295,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Safar',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Haj rituals take place annually in the 12th Islamic lunar month, Dhul-Hijjah (from 8th to 13th Dhul-Hijjah).',
     difficulty: 'easy',
     translations: {
@@ -335,7 +335,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Saudi Arabian Government',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Haj Committee of India (HCoI) organizes eligible women applying under the "Ladies Without Mehram (LWM)" category (aged 45+) into groups of 4 or more.',
     difficulty: 'easy',
     translations: {
@@ -375,7 +375,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'SAR 1500',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Under the banking arrangements facilitated for Haj pilgrims, the minimum load amount for the Forex / Foreign Travel Card is set at SAR 750.',
     difficulty: 'medium',
     translations: {
@@ -415,7 +415,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Punjab National Bank',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'State Bank of India (SBI) is the nodal public sector bank contracted by HCoI to provide foreign exchange (cash SAR & forex travel cards) at embarkation points.',
     difficulty: 'easy',
     translations: {
@@ -455,7 +455,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'To store digital documents',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Foreign Travel Card provides a safe, cashless method for pilgrims to purchase items, meals, and medical supplies across POS terminals and ATMs in KSA without inflated transaction fees.',
     difficulty: 'easy',
     translations: {
@@ -495,7 +495,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'No action is required',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Pilgrims must submit an application form along with their passport copy, visa copy, and cover details to the designated SBI desk or portal.',
     difficulty: 'easy',
     translations: {
@@ -535,7 +535,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Personal items like clothes',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Aviation and Saudi baggage rules strictly prohibit gunny bags, loose packages tied with ropes, cartons, and non-standard sack parcels.',
     difficulty: 'easy',
     translations: {
@@ -575,7 +575,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'No marking is required',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Pilgrim baggage must be clearly inscribed/labeled with Name, Cover Number, State, Nationality, Passport number, and contact details.',
     difficulty: 'easy',
     translations: {
@@ -615,7 +615,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'No limit on bags',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Standard Haj air charter allowance permits two check-in pieces up to 20 kg each, totaling 40 kg per pilgrim.',
     difficulty: 'easy',
     translations: {
@@ -655,7 +655,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Typhoid Vaccination (टायफाइड टीकाकरण)',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Saudi MoH regulations mandate Oral Polio Vaccine (OPV) administered at least 4 to 6 weeks before flight departure for all travellers from endemic/specified regions.',
     difficulty: 'medium',
     translations: {
@@ -695,7 +695,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Additional food (अतिरिक्त भोजन)',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Pilgrims with pre-existing conditions must carry their medical history summary, physician prescriptions in English, and sufficient genuine sealed medications.',
     difficulty: 'easy',
     translations: {
@@ -735,7 +735,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Hair oil (हेयर ऑयल)',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Unscented sunscreen lotions and umbrellas are advised to protect against intense solar radiation and heat burns during daylight rituals.',
     difficulty: 'easy',
     translations: {
@@ -775,7 +775,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'No need for First Aid Kit (प्राथमिक चिकित्सा किट की कोई आवश्यकता नहीं)',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'A personal First Aid Kit should contain basic analgesics (paracetamol), antacids, ORS packets, bandage strips, and antiseptic ointment.',
     difficulty: 'easy',
     translations: {
@@ -815,7 +815,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Electronic mobile phones',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Saudi customs laws enforce severe capital penalties against narcotics/intoxicants and confiscate perishable, cooked, or unpasteurized food items.',
     difficulty: 'easy',
     translations: {
@@ -855,7 +855,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'No action required',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Luggage must be properly locked, tagged with standard HCoI color tags, and marked with pilgrim details prior to security check-in.',
     difficulty: 'easy',
     translations: {
@@ -895,7 +895,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'No one needs to worry about belongings',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'While staff and volunteers provide security support, each individual pilgrim is instructed to maintain strict vigilance over their wallet, pouch, and valuables.',
     difficulty: 'easy',
     translations: {
@@ -935,7 +935,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'They can skip prayers during travel',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Training modules specifically guide women pilgrims on the rulings and procedures of joining large congregational prayers behind the Haramain Imams in designated female prayer halls.',
     difficulty: 'easy',
     translations: {
@@ -975,7 +975,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Voter ID Card',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Saudi Communications, Space & Technology Commission (CST) mandates biometric thumbprint matching with the official Saudi Haj Visa and Passport details for SIM activation.',
     difficulty: 'easy',
     translations: {
@@ -1015,7 +1015,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'No socks required',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Cushioned cotton or leather socks (when out of Ihram for men, and always permissible for women) protect feet from blisters on hot courtyards and cold marble.',
     difficulty: 'easy',
     translations: {
@@ -1055,7 +1055,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'No slippers needed',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Carrying two pairs of comfortable, non-slippery flat sandals ensures pilgrims have a backup if one pair gets lost or breaks in crowds.',
     difficulty: 'easy',
     translations: {
@@ -1095,7 +1095,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Gift Card',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The pre-loaded Foreign Travel Card (Forex Card in SAR) is the recommended alternative to carrying large amounts of cash.',
     difficulty: 'easy',
     translations: {
@@ -1135,7 +1135,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Tetanus Vaccination',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Quadrivalent Meningococcal Meningitis (ACYW135) vaccine administered within the validity window (not less than 10 days before arrival) is legally mandatory for Haj visa issuance.',
     difficulty: 'easy',
     translations: {
@@ -1175,7 +1175,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'None of these',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Patience (Sabr) is repeatedly emphasized as the supreme virtue required to navigate massive crowds, delays, heat, and diverse international co-pilgrims.',
     difficulty: 'easy',
     translations: {
@@ -1215,7 +1215,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Throw them away',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Money, cards, and identity tags must be strapped tightly across the chest or waist inside a specialized secure pouch.',
     difficulty: 'easy',
     translations: {
@@ -1255,7 +1255,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Smart mobile devices',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Weapons, sharp blades in cabin bags, alcohol, intoxicants, and unprescribed psychotropic substances are strictly prohibited.',
     difficulty: 'easy',
     translations: {
@@ -1295,7 +1295,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Length + Breadth + Height = 150 cms',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Standard international airline and Haj charter bag dimension regulations restrict check-in baggage to a maximum linear dimension of 158 cm (62 inches).',
     difficulty: 'medium',
     translations: {
@@ -1335,7 +1335,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'No need for First Aid Kit',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'A comprehensive basic medicine kit with remedies for common ailments should be carried by every pilgrim cover.',
     difficulty: 'easy',
     translations: {
@@ -1375,7 +1375,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'All of the above',
     correct_answer: 'd',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Complete sun defense entails sunscreen, protective UV sunglasses, and umbrellas to prevent heatstroke and eye strain in extreme desert temperatures.',
     difficulty: 'easy',
     translations: {
@@ -1415,7 +1415,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Only ask passing pilgrims',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Prompt reporting to the Indian Haj Mission Control Room or Misplaced Baggage Desk enables immediate tracking across airport and hotel hubs.',
     difficulty: 'easy',
     translations: {
@@ -1455,7 +1455,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Only carry Indian currency notes',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Using the secure Foreign Travel Card minimizes theft and loss risks associated with carrying large physical amounts of Saudi Riyals.',
     difficulty: 'easy',
     translations: {
@@ -1495,7 +1495,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Carry extra unprescribed medicines only',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Mandatory vaccinations (Meningitis, Polio, Seasonal Flu, Covid) must be fully administered and certified on the Health Card prior to boarding.',
     difficulty: 'easy',
     translations: {
@@ -1535,7 +1535,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'To discourage people from traveling',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The comprehensive guideline prepares pilgrims and inspectorial staff for administrative compliance, Saudi laws, health hygiene, transport, and ritual performance.',
     difficulty: 'easy',
     translations: {
@@ -1575,7 +1575,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Skin rashes only',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Dizziness, dry mouth, reduced dark urine, and lightheadedness are primary early warning indicators of dehydration.',
     difficulty: 'easy',
     translations: {
@@ -1615,7 +1615,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Cold damp sheets and moving to air-conditioned shelter',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Hot water baths exacerbate hyperthermia and can cause fatal cardiovascular collapse during heat emergencies.',
     difficulty: 'easy',
     translations: {
@@ -1655,7 +1655,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Eat only dry roasted snacks',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Drinking 3 to 4 liters of clean water and ORS electrolytes daily even before feeling thirsty prevents dehydration.',
     difficulty: 'easy',
     translations: {
@@ -1695,7 +1695,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Online video chat only',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Indian Medical Mission operates full-fledged hospitals and branch dispensaries across Makkah, Madinah, Mina, and Arafat providing 24/7 free care and medications.',
     difficulty: 'easy',
     translations: {
@@ -1735,7 +1735,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Only shopping receipts',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Health Card contains medical history, blood group, emergency allergies, and vaccine records vital for emergency medical intervention.',
     difficulty: 'easy',
     translations: {
@@ -1775,7 +1775,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Wearing standard unstitched cotton cloth',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Prolonged direct sun exposure combined with profuse sweating depletes electrolytes and fluids, overwhelming the body thermo-regulatory mechanism.',
     difficulty: 'easy',
     translations: {
@@ -1815,7 +1815,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Zam Zam water',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Carbonated sugary and caffeinated sodas act as mild diuretics, aggravating fluid loss rather than promoting cellular hydration.',
     difficulty: 'easy',
     translations: {
@@ -1855,7 +1855,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Twice a day only',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Drinking small quantities of water/ORS every 20-30 minutes ensures continuous cellular hydration during intense heat.',
     difficulty: 'easy',
     translations: {
@@ -1895,7 +1895,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Ignore the symptoms completely',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Immediate rest in shade along with ORS fluid intake rapidly replenishes sodium-potassium balance and prevents heat stroke.',
     difficulty: 'easy',
     translations: {
@@ -1935,7 +1935,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Voter ID Card',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Health Card authenticated by government medical officers is verified before issuing the boarding pass at embarkation points.',
     difficulty: 'easy',
     translations: {
@@ -1975,7 +1975,7 @@ export const SHI_QUESTIONS_BATCH_651_700: Question[] = [
     option_d: 'Ignore it completely and continue strenuous walks',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Prompt presentation at Indian Dispensaries prevents rapid deterioration in extreme climate conditions.',
     difficulty: 'easy',
     translations: {

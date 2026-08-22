@@ -15,7 +15,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Unverified rumors during mass gatherings can trigger sudden panic, stampedes, and dangerous crowd movements. Pilgrims must only rely on official announcements.',
     difficulty: 'easy',
     translations: {
@@ -56,7 +56,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Haj guidelines mandate that every selected pilgrim consults an authorized doctor, undergoes basic diagnostic tests, and secures medical fitness certification prior to embarkation.',
     difficulty: 'easy',
     translations: {
@@ -97,7 +97,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Diabetic pilgrims must carry sufficient insulin vials/pens, cool-pouches, glucometer strips, needles, and certified doctor prescriptions for their entire stay.',
     difficulty: 'easy',
     translations: {
@@ -138,7 +138,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Pilgrims using corrective lenses are advised to carry at least two pairs of spectacles in case one gets misplaced or broken in crowded areas.',
     difficulty: 'easy',
     translations: {
@@ -179,7 +179,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Elderly pilgrims are particularly susceptible to heat exhaustion and stroke. They should avoid peak sunlight hours (11 AM to 4 PM), carry umbrellas, and maintain continuous hydration.',
     difficulty: 'easy',
     translations: {
@@ -220,7 +220,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Due to huge dust exposure and crowded conditions, pilgrims are advised to wear surgical/N95 masks, practice respiratory etiquette, and avoid chilled liquids that irritate throat mucosa.',
     difficulty: 'easy',
     translations: {
@@ -261,7 +261,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Pilgrims with chronic conditions (hypertension, cardiac issues, kidney ailments) must seek thorough medical counseling and secure a 45-day medicine supply with English prescriptions.',
     difficulty: 'easy',
     translations: {
@@ -302,7 +302,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Female pilgrims should pack adequate personal hygiene products and consult female medical practitioners well in advance regarding cycle regulation if needed.',
     difficulty: 'easy',
     translations: {
@@ -343,7 +343,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Frequent handwashing with soap or alcohol-based rubs prevents enteric and respiratory viral infections during mass gatherings.',
     difficulty: 'easy',
     translations: {
@@ -384,7 +384,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Immediate consultation at the nearest Indian Medical Mission Dispensary or hospital prevents complications of MERS-CoV or severe pneumonia.',
     difficulty: 'easy',
     translations: {
@@ -425,7 +425,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Elderly pilgrims have diminished thermoregulatory capacity and must strictly avoid direct sun exposure between 11:00 AM and 4:00 PM.',
     difficulty: 'easy',
     translations: {
@@ -466,7 +466,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Maintaining at least 1 meter physical distance in lines, dining areas, and waiting halls reduces transmission of airborne and droplet pathogens.',
     difficulty: 'easy',
     translations: {
@@ -507,7 +507,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Disposing of used tissues in designated closed waste receptacles prevents the spread of pathogens across accommodations and communal spaces.',
     difficulty: 'easy',
     translations: {
@@ -548,7 +548,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Carrying previous clinical history and diagnostic reports allows treating doctors at CGI clinics and Saudi hospitals to initiate prompt and safe medical interventions.',
     difficulty: 'easy',
     translations: {
@@ -589,7 +589,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Dust and dry desert climate can trigger acute bronchospasms. Asthmatic pilgrims must bring metered dose inhalers, rotahalers, respules, and portable nebulizers.',
     difficulty: 'easy',
     translations: {
@@ -630,7 +630,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Diabetic neuropathy increases the risk of undetected blisters, thermal burns on marble courtyards, and trophic ulcers. Wearing socks and padded sandals is critical.',
     difficulty: 'easy',
     translations: {
@@ -671,7 +671,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Hand hygiene must be maintained after using restrooms, before touching food, after coughing/sneezing, and upon returning from the Haram.',
     difficulty: 'easy',
     translations: {
@@ -712,7 +712,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Covering the nose and mouth with disposable tissue or elbow flexure during coughs/sneezes contains aerosolized droplet infection.',
     difficulty: 'easy',
     translations: {
@@ -753,7 +753,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Pilgrims with psychiatric conditions must carry doctor-prescribed medications with valid prescriptions and travel with an attendant who understands their management.',
     difficulty: 'easy',
     translations: {
@@ -794,7 +794,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'During high-density Tawaf, pilgrims should flow smoothly with the outer circles, avoid shoving, keep arms in a protective frame, and respect fellow pilgrims.',
     difficulty: 'easy',
     translations: {
@@ -835,7 +835,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'To prevent food poisoning, gastroenteritis, and cholera, pilgrims must consume freshly prepared, thoroughly cooked food and avoid unpeeled fruits and street stalls.',
     difficulty: 'easy',
     translations: {
@@ -876,7 +876,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Building issues (lift, water, A/C, sanitation) should be formally registered with the Indian Haj Mission Branch Office / Building Welfare Desk for prompt contractor resolution.',
     difficulty: 'easy',
     translations: {
@@ -917,7 +917,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'CGI Jeddah deploys dedicated Task Force members and volunteers across Haram gates and Mina intersections to guide lost Indian pilgrims using the Haj Suvidha app.',
     difficulty: 'easy',
     translations: {
@@ -958,7 +958,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Pilgrims whose bags are delayed or misplaced must report with their luggage tags to the Misplaced Baggage Cell / Branch Office for tracing.',
     difficulty: 'easy',
     translations: {
@@ -999,7 +999,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The General Welfare Desk at the Main IHPO logs the theft report, assists in filing police FIRs with Saudi authorities, and facilitates emergency financial relief.',
     difficulty: 'easy',
     translations: {
@@ -1040,7 +1040,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Inter-city bus movements between Makkah and Madinah are centrally scheduled by Naqaba and IHPO. Pilgrims must follow scheduled building departure notices.',
     difficulty: 'easy',
     translations: {
@@ -1081,7 +1081,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Each accommodation sector is attached to a 24x7 CGI Branch Dispensary staffed with Indian doctors, nurses, paramedics, and free generic medicines.',
     difficulty: 'easy',
     translations: {
@@ -1122,7 +1122,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Flight Coordination Cell / Air Charter Desk at IHPO coordinates rescheduled departures directly with airlines (Saudia, Air India, etc.) and arranges airport buses.',
     difficulty: 'easy',
     translations: {
@@ -1163,7 +1163,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Tent electricity, air conditioning, mattress allocation, and washroom sanitation in Mina are the direct responsibility of the Moallim / Maktab in coordination with IHPO Field Camp.',
     difficulty: 'easy',
     translations: {
@@ -1204,7 +1204,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'In the event of death, the Branch Office and CGI Death Cell must be notified immediately to initiate mortuary transfer, medical cause certification, and next-of-kin consent.',
     difficulty: 'easy',
     translations: {
@@ -1245,7 +1245,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Airlines strictly enforce the 40 kg (2 pieces x 20 kg) check-in allowance. Any surplus luggage must be dispatched via licensed door-to-door cargo companies before departure.',
     difficulty: 'easy',
     translations: {
@@ -1286,7 +1286,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Consulate General of India (IHPO Death Cell / Coordination Desk) issues the formal consular NOC required by Saudi municipal authorities (Baladiya/Police) for local burial in Makkah/Madinah.',
     difficulty: 'easy',
     translations: {
@@ -1327,7 +1327,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'All departure bus schedules, luggage loading timelines, and airport gates are displayed on building notice boards. Issues should be immediately referred to the Building Supervisor.',
     difficulty: 'easy',
     translations: {
@@ -1368,7 +1368,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Indian pilgrims have 24x7 access to CGI Branch Dispensaries, main field hospitals in Makkah/Madinah, and tertiary Saudi MoH government hospitals free of charge.',
     difficulty: 'easy',
     translations: {
@@ -1409,7 +1409,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Istilaam refers to kissing or gesturing towards Hajr-e-Aswad with raised palms while reciting "Bismillahi Allahu Akbar" at the beginning and end of each Tawaaf round.',
     difficulty: 'easy',
     translations: {
@@ -1450,7 +1450,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Mataaf is the open circumambulation courtyard surrounding the Holy Kaaba where pilgrims perform the 7 circuits of Tawaaf.',
     difficulty: 'easy',
     translations: {
@@ -1491,7 +1491,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Hil refers to the region between the outer boundary of the Haram (e.g. Tan\'eem, Hudaibiyah) and the perimeter of the Miqats.',
     difficulty: 'easy',
     translations: {
@@ -1532,7 +1532,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Jannat al-Mu\'alla (Jannatul-Ma\'la) is the historic cemetery in Makkah where noble members of the Prophet\'s family and companions are buried (Jannatul Baqi is in Madinah).',
     difficulty: 'easy',
     translations: {
@@ -1573,7 +1573,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Meezab-e-Rahmat (Water Spout of Mercy) is the gilded spout extending from the roof of the Kaaba over the northern semi-circular wall (Hateem).',
     difficulty: 'easy',
     translations: {
@@ -1614,7 +1614,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Multazim (approx. 2 meters wide) is the portion of the Kaaba wall between the corner of Hajr-e-Aswad and the entrance door of the Kaaba, revered for special supplications.',
     difficulty: 'easy',
     translations: {
@@ -1655,7 +1655,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Halaq refers to shaving the entire head with a razor (recommended for men), while Qasar refers to trimming at least an inch of hair.',
     difficulty: 'easy',
     translations: {
@@ -1696,7 +1696,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Bir Zamzam (Well of Zamzam) is located within the courtyard of Masjid al-Haram, approx. 20 meters east of the Kaaba.',
     difficulty: 'easy',
     translations: {
@@ -1737,7 +1737,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Hateem (Hijr Ismail) is the semi-circular open area enclosed by a low wall adjacent to the north-west wall of the Kaaba, praying inside which is equivalent to praying inside the Kaaba.',
     difficulty: 'easy',
     translations: {
@@ -1778,7 +1778,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Bab-us-Salam (Gate of Peace) is one of the most famous historic entrances to the Grand Mosque through which pilgrims traditionally enter.',
     difficulty: 'easy',
     translations: {
@@ -1819,7 +1819,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Qasar (or Taqseer) refers to trimming/clipping hair by at least one inch, which is permissible for men and required for women to exit Ihram.',
     difficulty: 'easy',
     translations: {
@@ -1860,7 +1860,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Ramal is the practice for men of walking briskly with short steps, flexing shoulders and holding chest upright during the first three circuits of Tawaaf followed by Sa\'ee.',
     difficulty: 'easy',
     translations: {
@@ -1901,7 +1901,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'd',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Sa\'ee is an essential pillar/wajib ritual commemorating Lady Hajra\'s search for water, consisting of 7 traverses starting at Safa and ending at Marwa.',
     difficulty: 'easy',
     translations: {
@@ -1942,7 +1942,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Tawaaf-e-Wada (Farewell Circumambulation or Tawaaf-e-Sadr) is Wajib for all Afaqi (non-Makkah resident) pilgrims before final departure from Makkah.',
     difficulty: 'easy',
     translations: {
@@ -1983,7 +1983,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Tawaaf-e-Ziyarah (also known as Tawaaf-e-Ifadah) is an indispensable Rukn (Farz) of Haj without which the pilgrimage remains incomplete.',
     difficulty: 'easy',
     translations: {
@@ -2024,7 +2024,7 @@ export const SHI_QUESTIONS_BATCH_551_600: Question[] = [
     question_type: 'mcq',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Nafil Tawaaf is an optional, voluntary act of worship around the Kaaba that earns high spiritual reward and can be performed in regular clothes without Sa\'ee.',
     difficulty: 'easy',
     translations: {

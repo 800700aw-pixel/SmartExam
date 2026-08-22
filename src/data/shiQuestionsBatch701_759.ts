@@ -15,7 +15,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Taking rest breaks in shaded tents',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Direct exposure to extreme sun rays between 10 AM and 4 PM without umbrellas is the primary cause of heat exhaustion.',
     difficulty: 'easy',
     translations: {
@@ -55,7 +55,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Manage hotel leases and building contracts',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Indian Medical Mission deputed by the Ministry of Health & CGI provides 100% free consultations, diagnostics, and essential medications to all Indian pilgrims.',
     difficulty: 'easy',
     translations: {
@@ -95,7 +95,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Give them to unknown fellow passengers',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Passports, tickets, visa printouts, and cash/forex cards must always be kept in hand baggage or a secure neck/waist pouch.',
     difficulty: 'easy',
     translations: {
@@ -135,7 +135,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'At their home country embassy',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Pilgrims are required to report at the official Haj House / Embarkation Camp 24–48 hours prior to flight departure for final document stamping and foreign exchange issuance.',
     difficulty: 'easy',
     translations: {
@@ -175,7 +175,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Formal corporate business suit',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'For direct flights to Madinah Munawwarah, pilgrims wear normal modest clothing because Ihram is entered later when traveling from Madinah to Makkah (at Zul Hulaifah).',
     difficulty: 'easy',
     translations: {
@@ -215,7 +215,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Mobile phone or power bank up to allowed limits',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Aviation security strictly bans sharp objects (blades, scissors, nail clippers) in hand baggage; they must be packed inside checked-in bags.',
     difficulty: 'easy',
     translations: {
@@ -255,7 +255,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: '6 hours',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The standard transit time between King Abdulaziz International Airport (Jeddah) and Makkah accommodation via the expressway with security checkpost verification is around 2 to 2.5 hours.',
     difficulty: 'medium',
     translations: {
@@ -295,7 +295,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Rush directly to Haram without entering their assigned room or securing baggage',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Pilgrims must proceed to their allotted building indicated on the passport barcode sticker, receive room keys from building management, deposit baggage, and refresh before proceeding to Haram.',
     difficulty: 'easy',
     translations: {
@@ -335,7 +335,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Avoid drinking any water',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Placing a damp towel around the neck and head facilitates evaporative cooling and prevents core body temperature spikes.',
     difficulty: 'easy',
     translations: {
@@ -375,7 +375,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Boiled water',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Drinking ice-cold water while sweating profusely in desert heat shocks the upper respiratory tract mucosa, triggering severe sore throat, cough, and viral infections.',
     difficulty: 'easy',
     translations: {
@@ -415,7 +415,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Stopping insulin during Tawaf',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Increased physical walking drastically changes glucose utilization; regular blood sugar monitoring prevents hypoglycemic collapse during long ritual walks.',
     difficulty: 'easy',
     translations: {
@@ -455,7 +455,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Only inside the Royal Palace',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Indian Medical Mission sets up active branch clinics and field stations in Mina tent city and Arafat plains alongside its main hospitals in Makkah and Madinah.',
     difficulty: 'easy',
     translations: {
@@ -495,7 +495,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Ignore the symptoms completely',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Severe chest discomfort or acute respiratory distress requires emergency ambulance dispatch via 997 (Saudi Red Crescent) or the Indian Haj Mission emergency desk.',
     difficulty: 'easy',
     translations: {
@@ -535,7 +535,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Indian Voter card',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The standardized Health Card issued to every Haj pilgrim contains critical clinical data and mandatory vaccination records.',
     difficulty: 'easy',
     translations: {
@@ -575,7 +575,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'In waist pouch',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Aviation security confiscates sharp articles from hand luggage; they must always be stowed in checked baggage.',
     difficulty: 'easy',
     translations: {
@@ -615,7 +615,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Unlimited pilgrims',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Saudi municipal and building inspection regulations allow up to a maximum ratio of 1 toilet per 10 to 12 pilgrims in standard building apartments.',
     difficulty: 'medium',
     translations: {
@@ -655,7 +655,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Leave the airport terminal without obtaining a Property Irregularity Report (PIR)',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Reporting to IHPO airport officials ensures a Property Irregularity Report (PIR) tag is generated to track and deliver the bag to the pilgrim hotel.',
     difficulty: 'easy',
     translations: {
@@ -695,7 +695,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'To manage Indian bank accounts only',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Saudi Tawafa establishment companies (Muassasa) manage on-ground tent allocation in Mina/Arafat, catering, and intercity bus transport contracts in KSA.',
     difficulty: 'easy',
     translations: {
@@ -735,7 +735,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Stop all heart medications while in Makkah',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Cardiac patients must avoid over-exertion, utilize wheelchair services for Tawaf/Saee, and avoid carrying heavy loads.',
     difficulty: 'easy',
     translations: {
@@ -775,7 +775,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Hand them to strangers',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Official wristbands and identity cards must never be removed from the wrist throughout the entire pilgrimage.',
     difficulty: 'easy',
     translations: {
@@ -815,7 +815,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'No cash at all',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'HCoI arrangements recommend carrying around SAR 1,500 in physical cash for immediate petty expenses, keeping the primary balance safely on the Forex Travel Card.',
     difficulty: 'easy',
     translations: {
@@ -855,7 +855,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Ignore the feeling completely',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Moving safely out of the crowd to sit down in shade restores cerebral blood flow and prevents dangerous fainting falls.',
     difficulty: 'easy',
     translations: {
@@ -895,7 +895,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'To follow regional fashion trends',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Ihram strips away all social distinctions and signifies the pilgrim sacred consecration for the worship of Allah.',
     difficulty: 'easy',
     translations: {
@@ -935,7 +935,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Instagram',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Haj Suvidha App provides flight tracking, accommodation maps, grievance lodging, emergency SOS, and medical navigation.',
     difficulty: 'easy',
     translations: {
@@ -975,7 +975,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Anywhere without regard for cleanliness',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Wudhu must be performed at designated Wudhu stations to prevent slipping hazards and maintain sanitation outside toilet cubicles.',
     difficulty: 'easy',
     translations: {
@@ -1015,7 +1015,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Rush and push other elderly pilgrims while boarding',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Boarding in queue and keeping valuables fastened to the body prevents accidental loss on bus seats during crowded transfers.',
     difficulty: 'easy',
     translations: {
@@ -1055,7 +1055,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'All of the above (उपरोक्त सभी)',
     correct_answer: 'd',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Immigration and airlines require comprehensive verification of passport, visa, health fitness, and mandatory vaccine certifications.',
     difficulty: 'easy',
     translations: {
@@ -1095,7 +1095,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: '3000 SAR',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'HCoI foreign exchange facilitation limits recommended physical cash currency to around SAR 1500 for safety, with the balance on electronic travel cards.',
     difficulty: 'easy',
     translations: {
@@ -1135,7 +1135,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Using any unhygienic wastewater',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Using official ablution taps ensures safety and prevents slick marble walkways.',
     difficulty: 'easy',
     translations: {
@@ -1175,7 +1175,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Leave without reporting',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'IHPO airport officials file property irregularity reports to track baggage with the airline and airport ground staff.',
     difficulty: 'easy',
     translations: {
@@ -1215,7 +1215,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Manage commercial shopping centers',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Indian Medical Mission operates hospitals and dispensaries ensuring complete medical assistance and free pharmacy services for all Indian pilgrims.',
     difficulty: 'easy',
     translations: {
@@ -1255,7 +1255,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Stop drinking water',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Using an umbrella and damp towel significantly reduces thermal stress.',
     difficulty: 'easy',
     translations: {
@@ -1295,7 +1295,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Ignore the weakness',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Sitting down immediately prevents head trauma from collapse and normalizes circulation.',
     difficulty: 'easy',
     translations: {
@@ -1335,7 +1335,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Instagram',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Haj Suvidha application acts as the digital lifeline for Indian pilgrims, providing flight details, lodging maps, grievance tracking, and SOS support.',
     difficulty: 'easy',
     translations: {
@@ -1375,7 +1375,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Skipping all meals',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Regular monitoring and avoiding meal skips prevents hypoglycemia during long walks.',
     difficulty: 'easy',
     translations: {
@@ -1415,7 +1415,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Taking rest breaks',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Direct sun exposure between 10am and 4pm without umbrella causes severe heat illnesses.',
     difficulty: 'easy',
     translations: {
@@ -1455,7 +1455,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Zam Zam water',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Sugary caffeinated soft drinks cause dehydration due to osmotic diuretic effects.',
     difficulty: 'easy',
     translations: {
@@ -1495,7 +1495,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Online consultations only',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Indian Dispensaries are established in Makkah, Madinah, Mina, and Arafat providing 24/7 care.',
     difficulty: 'easy',
     translations: {
@@ -1535,7 +1535,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Sit anywhere without considering safety',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Safeguarding personal valuables on public transport prevents loss and theft.',
     difficulty: 'easy',
     translations: {
@@ -1575,7 +1575,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Whichever direction one wishes',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Although Masjid al-Qiblatayn is famous because the Qiblah direction was changed from Jerusalem to the Kaaba during a prayer there, today all prayers are offered exclusively towards the Kaaba (Baytullah Sharif).',
     difficulty: 'easy',
     translations: {
@@ -1615,7 +1615,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: '3',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The two Faraiz (obligations) of Umrah in the Hanafi school are: 1. Entering Ihram (with Niyyah and Talbiyah), and 2. Performing Tawaf of the Kaaba.',
     difficulty: 'medium',
     translations: {
@@ -1655,7 +1655,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: '3',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'In the Hanafi school of thought, performing Umrah is Sunnat-e-Muakkadah once in a lifetime (not Farz), whereas Hajj is strictly Farz once in a lifetime for those with means.',
     difficulty: 'medium',
     translations: {
@@ -1695,7 +1695,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: '4',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The 2 Wajib acts of Umrah are: 1. Saee between Safa and Marwah (7 circuits), and 2. Halq (shaving head) or Qasr (trimming hair).',
     difficulty: 'medium',
     translations: {
@@ -1735,7 +1735,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Taif (ताइफ)',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Dhu al-Hulayfah (also known as Abyar Ali / Masjid Shajarah) is the designated Meeqat for those residing in or departing from Madinah Munawwarah.',
     difficulty: 'easy',
     translations: {
@@ -1775,7 +1775,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'From 9th Dhu al-Hijjah to the sunset of 13th Dhu al-Hijjah (5 days of Hajj)',
     correct_answer: 'd',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Performing Umrah is Makruh Tahrimi during the 5 days of Hajj: the Day of Arafah (9th Dhul Hijjah) and the Days of Tashreeq (10th, 11th, 12th, and 13th Dhul Hijjah).',
     difficulty: 'medium',
     translations: {
@@ -1815,7 +1815,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'On the 10th of Muharram',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'When the Iqamah is called for congregational Farz prayer or the Friday sermon begins, Tawaf must pause so pilgrims join the congregational prayer immediately.',
     difficulty: 'easy',
     translations: {
@@ -1855,7 +1855,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Jabal Uhud (जबले उहुद)',
     correct_answer: 'd',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Mount Uhud (Jabal Uhud) is in Madinah Munawwarah, whereas Hira, Thawr, and Rahmah are in and around Makkah.',
     difficulty: 'easy',
     translations: {
@@ -1895,7 +1895,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Maqbarat al-Sharia',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Jannat al-Baqi is the blessed cemetery in Madinah where thousands of Sahaba and members of the Prophet household are buried.',
     difficulty: 'easy',
     translations: {
@@ -1935,7 +1935,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: '100,000 times (This is for Masjid al-Haram)',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Traditions recorded in Sunan Ibn Majah indicate a single prayer in Masjid an-Nabawi carries the reward of 50,000 prayers (and in Sahih Bukhari/Muslim as better than 1,000 prayers elsewhere), whereas Masjid al-Haram carries 100,000.',
     difficulty: 'easy',
     translations: {
@@ -1975,7 +1975,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Masjid al-Jumuah (मस्जिदे जुमुआ)',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Masjid al-Ghamamah (The Cloud Mosque) in Madinah is the site where the Prophet (S.A.W.) performed the first Eid prayer and Istisqa (rain prayer).',
     difficulty: 'medium',
     translations: {
@@ -2015,7 +2015,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Equivalent to one sacrifice / एक क़ुर्बानी के बराबर / ایک قربانی کے برابر',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Prophet Muhammad (S.A.W.) said: "Whoever purifies himself in his house, then comes to Masjid Quba and offers two rakahs therein, will have a reward like that of an Umrah." (Sunan Ibn Majah).',
     difficulty: 'easy',
     translations: {
@@ -2064,7 +2064,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Masjid Maimunah / मस्जिदे मैमूना में / مسجد میمونہ میں',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Hazrat Maimunah (R.A.) passed away and is buried at Sarif (currently known as Al-Nawwariyyah, approx 15 km from Makkah Mukarramah).',
     difficulty: 'medium',
     translations: {
@@ -2113,7 +2113,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Hazrat Habsha (R.A.) / हज़रत हब्शा (र.अ.) / حضرت حبشہ رضی اللہ عنہا',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Umm al-Mu\'minin Hazrat Khadijah (R.A.) is buried in the historic cemetery of Jannat al-Mu\'alla in Makkah Mukarramah.',
     difficulty: 'easy',
     translations: {
@@ -2162,7 +2162,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'From 7th Dhu al-Hijjah / सात ज़िल्हिज्ज से / 7 ذوالحجہ سے',
     correct_answer: 'a',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The Quran identifies the months of Hajj (Ashhur al-Hajj) as Shawwal, Dhu al-Qadah, and the first 10 days of Dhu al-Hijjah, commencing on 1st Shawwal.',
     difficulty: 'medium',
     translations: {
@@ -2211,7 +2211,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: '70',
     correct_answer: 'd',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The vast modern outer courtyard perimeter of the Prophet Mosque features 70 designated plaza entrance gates and portals.',
     difficulty: 'hard',
     translations: {
@@ -2260,7 +2260,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: '1',
     correct_answer: 'b',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The 3 Faraiz of Hajj are: 1. Ihram (with intention & Talbiyah), 2. Wuqoof-e-Arafat (staying in Arafat on 9th Dhul Hijjah), and 3. Tawaf-e-Ziyarah (obligatory Tawaf between 10th-12th Dhul Hijjah). If any of these 3 is missed, Hajj is void and cannot be compensated by Dam (penalty).',
     difficulty: 'easy',
     translations: {
@@ -2309,7 +2309,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: '7',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'The 6 main Wajibat of Hajj in Hanafi jurisprudence are: 1. Wuqoof at Muzdalifah, 2. Ramy (stoning) Jamarat, 3. Animal Sacrifice (for Mutamatti/Qarin), 4. Halq or Qasr, 5. Saee between Safa and Marwah, and 6. Tawaf-e-Wida (farewell Tawaf for non-residents).',
     difficulty: 'medium',
     translations: {
@@ -2358,7 +2358,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: '4',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'There are three recognized methods of performing Hajj: 1. Hajj al-Tamattu (Umrah first, exit Ihram, then Hajj), 2. Hajj al-Qiran (Umrah and Hajj combined in single continuous Ihram), and 3. Hajj al-Ifrad (Hajj only). Most Indian pilgrims perform Hajj-e-Tamattu.',
     difficulty: 'easy',
     translations: {
@@ -2407,7 +2407,7 @@ export const SHI_QUESTIONS_BATCH_701_759: Question[] = [
     option_d: 'Place to perform Sa\'i / सई करने की जगह / سعی کرنے کی جگہ',
     correct_answer: 'c',
     marks: 2,
-    negative_marks: 0.67,
+    negative_marks: 0,
     explanation: 'Jamarat refers to the three stone pillars (Jamrat al-Sughra, Jamrat al-Wusta, and Jamrat al-Aqaba) in Mina where pilgrims perform the symbolic stoning of Shaytan (Ramy).',
     difficulty: 'easy',
     translations: {

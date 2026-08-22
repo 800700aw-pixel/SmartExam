@@ -28,6 +28,8 @@ interface DesktopSidebarProps {
   onSelectTab: (tab: string) => void;
   language: LanguageCode;
   role: UserRole;
+  onOpenAdminLogin?: () => void;
+  onLogoutAdmin?: () => void;
 }
 
 export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
@@ -35,6 +37,8 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
   onSelectTab,
   language,
   role,
+  onOpenAdminLogin,
+  onLogoutAdmin,
 }) => {
   const isExamPortal = currentTab === 'exam_portal';
 
@@ -133,6 +137,26 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
           );
         })}
       </nav>
+
+      {/* Bottom Staff / Admin Action Area */}
+      <div className="pt-4 mt-4 border-t border-slate-200 dark:border-slate-800">
+        {role === 'admin' ? (
+          <button
+            onClick={onLogoutAdmin}
+            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-bold bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-800 hover:bg-rose-100 transition"
+          >
+            <span>🔒 Exit Admin Hub</span>
+          </button>
+        ) : (
+          <button
+            onClick={onOpenAdminLogin}
+            className="w-full flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-medium text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            title="Administrator / Staff Login"
+          >
+            <span>🔒 Staff Login</span>
+          </button>
+        )}
+      </div>
     </aside>
   );
 };
