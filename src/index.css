@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --sage: #5E6E52;
+    --sage-dark: #4A5840;
+    --sage-light: #7A8C6E;
+    --cream: #FDFBF7;
+    --cream-card: #FAF6EF;
+    --bark: #3E2F28;
+    --bark-light: #5A473E;
+    --bark-muted: #736259;
+    --leaf: #A4B494;
+    --leaf-light: #D4DFC8;
+    --clay: #D88361;
+    --clay-hover: #BF6D4C;
+    --mist: #EBE8DF;
+    --mist-light: #F6F4EE;
+  }
+
+  .dark {
+    --sage: #7A8C6E;
+    --sage-dark: #5E6E52;
+    --sage-light: #A4B494;
+    --cream: #221B17;
+    --cream-card: #2D241F;
+    --bark: #FDFBF7;
+    --bark-light: #EBE8DF;
+    --bark-muted: #C8BFB8;
+    --leaf: #889B77;
+    --leaf-light: #4D5A43;
+    --clay: #E09373;
+    --clay-hover: #D88361;
+    --mist: #332A24;
+    --mist-light: #3D332D;
+  }
+}
+
+@theme {
+  --color-sage: #5E6E52;
+  --color-sage-hover: #4A5840;
+  --color-sage-light: #7A8C6E;
+  
+  --color-cream: #FDFBF7;
+  --color-cream-card: #FAF6EF;
+
+  --color-bark: #3E2F28;
+  --color-bark-light: #5A473E;
+  --color-bark-muted: #736259;
+
+  --color-leaf: #A4B494;
+  --color-leaf-light: #D4DFC8;
+
+  --color-clay: #D88361;
+  --color-clay-hover: #BF6D4C;
+
+  --color-mist: #EBE8DF;
+  --color-mist-light: #F6F4EE;
+
+  /* Remap primary indigo theme utility classes to Natural Sage theme */
+  --color-indigo-50: #F4F6F2;
+  --color-indigo-100: #E6ECE0;
+  --color-indigo-200: #C8D6BC;
+  --color-indigo-300: #A4B494;
+  --color-indigo-400: #889B77;
+  --color-indigo-500: #7A8C6E;
+  --color-indigo-600: #5E6E52;
+  --color-indigo-700: #4A5840;
+  --color-indigo-800: #36422E;
+  --color-indigo-900: #252F1F;
+
+  /* Remap slate neutral backgrounds to Natural Tones cream/bark */
+  --color-slate-50: #FDFBF7;
+  --color-slate-100: #F6F3EB;
+  --color-slate-200: #EBE8DF;
+  --color-slate-300: #D8D3C5;
+  --color-slate-400: #9E9588;
+  --color-slate-500: #736259;
+  --color-slate-600: #5A473E;
+  --color-slate-700: #463730;
+  --color-slate-800: #32251F;
+  --color-slate-900: #231914;
+
+  --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--bark);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom scrollbar for natural feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--mist);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--leaf);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sage);
+}

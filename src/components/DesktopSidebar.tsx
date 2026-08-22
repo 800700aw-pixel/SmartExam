@@ -1,0 +1,138 @@
+import React from 'react';
+import {
+  LayoutDashboard,
+  GraduationCap,
+  Target,
+  Layers,
+  FileText,
+  Flame,
+  Newspaper,
+  BookOpen,
+  BarChart3,
+  Bookmark,
+  XCircle,
+  History,
+  User,
+  ShieldAlert,
+  PlusCircle,
+  BrainCircuit,
+  FileCheck2,
+  Database,
+  BarChart2,
+} from 'lucide-react';
+import { LanguageCode, UserRole } from '../types';
+import { getTranslation } from '../i18n/translations';
+
+interface DesktopSidebarProps {
+  currentTab: string;
+  onSelectTab: (tab: string) => void;
+  language: LanguageCode;
+  role: UserRole;
+}
+
+export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
+  currentTab,
+  onSelectTab,
+  language,
+  role,
+}) => {
+  const isExamPortal = currentTab === 'exam_portal';
+
+  const studentNavItems = [
+    { id: 'dashboard', label: getTranslation(language, 'dashboard'), icon: LayoutDashboard },
+    { id: 'exams', label: getTranslation(language, 'exams'), icon: GraduationCap },
+    { id: 'practice', label: getTranslation(language, 'practice'), icon: Target },
+    { id: 'test_series', label: getTranslation(language, 'test_series'), icon: Layers },
+    { id: 'previous_papers', label: getTranslation(language, 'previous_papers'), icon: FileText },
+    { id: 'daily_quiz', label: getTranslation(language, 'daily_quiz'), icon: Flame, badge: '🔥 Daily' },
+    { id: 'current_affairs', label: getTranslation(language, 'current_affairs'), icon: Newspaper },
+    { id: 'study_material', label: getTranslation(language, 'study_material'), icon: BookOpen },
+    { id: 'performance', label: getTranslation(language, 'performance'), icon: BarChart3 },
+    { id: 'bookmarks', label: getTranslation(language, 'bookmarks'), icon: Bookmark },
+    { id: 'wrong_questions', label: getTranslation(language, 'wrong_questions'), icon: XCircle },
+    { id: 'test_history', label: getTranslation(language, 'test_history'), icon: History },
+    { id: 'profile', label: getTranslation(language, 'profile'), icon: User },
+  ];
+
+  const adminNavItems = [
+    { id: 'admin_dashboard', label: 'Admin Overview', icon: LayoutDashboard },
+    { id: 'admin_exams', label: 'Exams & Syllabus', icon: GraduationCap },
+    { id: 'admin_questions', label: 'Question Bank', icon: PlusCircle },
+    { id: 'admin_ai_generator', label: 'AI Question Generator', icon: BrainCircuit, badge: '✨ AI' },
+    { id: 'admin_ai_review', label: 'AI Review Queue', icon: FileCheck2 },
+    { id: 'admin_tests', label: 'Test Builder', icon: Layers },
+    { id: 'admin_content', label: 'News & Material', icon: Newspaper },
+    { id: 'admin_backup', label: 'Backup & Restore', icon: Database },
+    { id: 'admin_analytics', label: 'Platform Reports', icon: BarChart2 },
+  ];
+
+  return (
+    <aside className="w-64 bg-slate-50 dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col h-[calc(100vh-65px)] sticky top-[65px] overflow-y-auto p-3 shrink-0 hidden md:block">
+      {/* Return to Dashboard indicator if in Exam Portal */}
+      {isExamPortal && (
+        <div className="mb-3 p-2.5 bg-[var(--sage)]/10 border border-[var(--sage)]/30 rounded-2xl">
+          <div className="text-[10px] font-bold text-[var(--sage-dark)] uppercase tracking-wider mb-1">
+            Active Exam Workspace
+          </div>
+          <button
+            onClick={() => onSelectTab('dashboard')}
+            className="w-full bg-[var(--sage)] hover:bg-[var(--sage-dark)] text-white text-xs font-bold py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5 shadow-xs"
+          >
+            <span>← Return to Dashboard</span>
+          </button>
+        </div>
+      )}
+
+      {/* Role Header Banner */}
+      {role === 'admin' && (
+        <div className="mb-3 px-3 py-2 bg-gradient-to-r from-amber-500/10 to-orange-500/10 border border-amber-500/20 rounded-xl">
+          <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-bold text-xs">
+            <ShieldAlert size={16} />
+            <span>ADMINISTRATOR PANEL</span>
+          </div>
+        </div>
+      )}
+
+      {/* Nav links */}
+      <nav className="space-y-1">
+        <div className="px-3 py-1.5 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+          {role === 'admin' ? 'Admin Management' : 'Student Menu'}
+        </div>
+
+        {(role === 'admin' ? adminNavItems : studentNavItems).map((item) => {
+          const Icon = item.icon;
+          const isActive = currentTab === item.id;
+          return (
+            <button
+              key={item.id}
+              onClick={() => onSelectTab(item.id)}
+              className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-medium text-xs transition ${
+                isActive
+                  ? role === 'admin'
+                    ? 'bg-amber-600 text-white font-semibold shadow-md shadow-amber-600/20'
+                    : 'bg-indigo-600 text-white font-semibold shadow-md shadow-indigo-600/20'
+                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800'
+              }`}
+            >
+              <div className="flex items-center gap-2.5">
+                <Icon size={17} className={isActive ? 'text-white' : 'text-slate-500 dark:text-slate-400'} />
+                <span>{item.label}</span>
+              </div>
+              {item.badge && (
+                <span
+                  className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md ${
+                    isActive
+                      ? 'bg-white/20 text-white'
+                      : 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300'
+                  }`}
+                >
+                  {item.badge}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </nav>
+    </aside>
+  );
+};
