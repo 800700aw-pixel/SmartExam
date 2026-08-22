@@ -1,5 +1,5 @@
 {
-  "name": "ParikshaPrep - Competitive Exam Preparation PWA",
+  "name": "SmartExam",
   "description": "Complete competitive exam preparation platform with practice, mock tests, AI question generator, multi-language support (English, Marathi, Hindi, Urdu RTL), offline PWA, and comprehensive admin panel.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

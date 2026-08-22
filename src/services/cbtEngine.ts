@@ -54,12 +54,12 @@ export interface PaidTestSettings {
 
 export const DEFAULT_PAID_SETTINGS: PaidTestSettings = {
   isPaidModeEnabled: true,
-  priceINR: 199,
-  originalPriceINR: 499,
-  upiId: 'hajpreparation@upi',
-  upiName: 'State Haj Inspector Exam Portal',
-  supportPhone: '+91 9876543210',
-  supportWhatsapp: '+919876543210',
+  priceINR: 10,
+  originalPriceINR: 100,
+  upiId: '8237270417@ybl',
+  upiName: 'SmartExam State Haj Inspector CBT',
+  supportPhone: '+918007002188',
+  supportWhatsapp: '+918007002188',
 };
 
 // Fisher-Yates shuffle
@@ -322,7 +322,24 @@ export function getPaidSettings(): PaidTestSettings {
   try {
     if (typeof window !== 'undefined' && window.localStorage) {
       const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
-      if (raw) return { ...DEFAULT_PAID_SETTINGS, ...JSON.parse(raw) };
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        // If it was previous placeholder default values, update to the requested official values
+        if (parsed.upiId === 'hajpreparation@upi' || parsed.priceINR === 199 || !parsed.upiId) {
+          const merged: PaidTestSettings = {
+            ...DEFAULT_PAID_SETTINGS,
+            ...parsed,
+            priceINR: 10,
+            originalPriceINR: 100,
+            upiId: '8237270417@ybl',
+            supportWhatsapp: '+918007002188',
+            supportPhone: '+918007002188',
+          };
+          savePaidSettings(merged);
+          return merged;
+        }
+        return { ...DEFAULT_PAID_SETTINGS, ...parsed };
+      }
     }
   } catch {}
   return DEFAULT_PAID_SETTINGS;

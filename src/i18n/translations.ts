@@ -2,7 +2,7 @@ import { LanguageCode } from '../types';
 
 export const UI_TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
   en: {
-    app_title: 'ParikshaPrep',
+    app_title: 'SmartExam',
     tagline: 'All-in-One Competitive Exam Platform',
     dashboard: 'Dashboard',
     exams: 'Exams',
@@ -68,7 +68,7 @@ export const UI_TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     analytics: 'Analytics & Reports',
   },
   mr: {
-    app_title: 'परीक्षाप्रेप',
+    app_title: 'SmartExam (स्मार्टएक्झाम)',
     tagline: 'स्पर्धा परीक्षा तयारी प्लॅटफॉर्म',
     dashboard: 'डॅशबोर्ड',
     exams: 'परीक्षा',
@@ -130,7 +130,7 @@ export const UI_TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     analytics: 'विश्लेषण आणि अहवाल',
   },
   hi: {
-    app_title: 'परीक्षाप्रेप',
+    app_title: 'SmartExam (स्मार्टएग्जाम)',
     tagline: 'प्रतिभागी परीक्षा तैयारी मंच',
     dashboard: 'डैशबोर्ड',
     exams: 'परीक्षाएं',
@@ -192,7 +192,7 @@ export const UI_TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     analytics: 'एनालिटिक्स और रिपोर्ट',
   },
   ur: {
-    app_title: 'پریكشا پریپ',
+    app_title: 'SmartExam (اسمارٹ ایگزام)',
     tagline: 'مقابلہ جاتی امتحانات کی تیاری کا پلیٹ فارم',
     dashboard: 'ڈیش بورڈ',
     exams: 'امتحانات',

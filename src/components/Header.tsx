@@ -69,7 +69,7 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
             <div>
               <h1 className="font-bold text-lg text-slate-900 dark:text-white leading-none tracking-tight">
-                Pariksha<span className="text-indigo-600 dark:text-indigo-400">Prep</span>
+                Smart<span className="text-indigo-600 dark:text-indigo-400">Exam</span>
               </h1>
               <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-widest block mt-0.5">
                 {getTranslation(language, 'tagline')}

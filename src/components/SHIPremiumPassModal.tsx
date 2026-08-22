@@ -108,7 +108,9 @@ export const SHIPremiumPassModal: React.FC<SHIPremiumPassModalProps> = ({
             <span className="text-white text-sm font-extrabold">₹{paidSettings.priceINR}</span>
             <span className="text-amber-200/60 line-through text-[11px]">₹{paidSettings.originalPriceINR}</span>
             <span className="bg-emerald-500 text-white text-[10px] px-1.5 py-0.5 rounded font-extrabold">
-              60% OFF
+              {paidSettings.originalPriceINR > paidSettings.priceINR
+                ? `${Math.round(((paidSettings.originalPriceINR - paidSettings.priceINR) / paidSettings.originalPriceINR) * 100)}% OFF`
+                : 'SPECIAL OFFER'}
             </span>
           </div>
         </div>
