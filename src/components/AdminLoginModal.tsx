@@ -205,7 +205,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
               <span>Initial Setup Credentials</span>
             </div>
             <p className="leading-relaxed">
-              Default password: <code className="bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 px-1.5 py-0.5 rounded font-mono font-bold">admin@2027</code>
+              Default password: <code className="bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 px-1.5 py-0.5 rounded font-mono font-bold">Abdulwajid@82</code>
             </p>
             <p className="text-[10px] text-slate-500">
               (You can change or set your personal password anytime inside the Admin Hub)

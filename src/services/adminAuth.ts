@@ -7,8 +7,8 @@ const ADMIN_LOCKOUT_UNTIL_KEY = 'parikshaprep_admin_lockout_until_v1';
 const ADMIN_SESSION_TIMEOUT_KEY = 'parikshaprep_admin_session_timeout_mins_v1';
 
 // Default Master Password & Backup Recovery Keys
-const DEFAULT_PASSWORD = 'admin@2027';
-const RECOVERY_KEYS = ['pariksha786', 'haj2027admin', 'pariksha#admin', 'admin@2027'];
+const DEFAULT_PASSWORD = 'Abdulwajid@82';
+const RECOVERY_KEYS = ['pariksha786', 'haj2027admin', 'pariksha#admin', 'Abdulwajid@82', 'admin@2027'];
 const MAX_FAILED_ATTEMPTS = 4;
 const LOCKOUT_DURATION_MS = 60 * 1000; // 60 seconds
 
@@ -22,12 +22,15 @@ export interface AdminSession {
 
 export class AdminAuthService {
   /**
-   * Get the current admin password (defaults to admin@2027)
+   * Get the current admin password (defaults to Abdulwajid@82)
    */
   private static getStoredPassword(): string {
     try {
       const stored = localStorage.getItem(ADMIN_PASSWORD_KEY);
-      return stored && stored.trim() ? stored.trim() : DEFAULT_PASSWORD;
+      if (stored && stored.trim() && stored.trim() !== 'admin@2027') {
+        return stored.trim();
+      }
+      return DEFAULT_PASSWORD;
     } catch {
       return DEFAULT_PASSWORD;
     }

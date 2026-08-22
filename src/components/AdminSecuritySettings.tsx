@@ -135,7 +135,7 @@ export const AdminSecuritySettings: React.FC<AdminSecuritySettingsProps> = ({ on
               type={showPass ? 'text' : 'password'}
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
-              placeholder="Enter current password (default: admin@2027)"
+              placeholder="Enter current password (default: Abdulwajid@82)"
               className="w-full px-3 py-2 text-xs bg-[var(--mist-light)] border border-[var(--mist)] rounded-xl text-[var(--bark)] focus:outline-none focus:ring-1 focus:ring-amber-500"
             />
           </div>
@@ -203,7 +203,7 @@ export const AdminSecuritySettings: React.FC<AdminSecuritySettingsProps> = ({ on
                     ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
                     : 'bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300'
                 }`}>
-                  {isCustomSet ? '✓ Custom Password Set' : '⚠️ Default Password (admin@2027)'}
+                  {isCustomSet ? '✓ Custom Password Set' : '⚠️ Default Password (Abdulwajid@82)'}
                 </span>
               </div>
 
