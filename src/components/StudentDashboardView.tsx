@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   Flame,
   Target,
@@ -7,7 +7,11 @@ import {
   BookOpen,
   Sparkles,
   Zap,
-  CheckCircle,
+  ShieldCheck,
+  Clock,
+  CheckCircle2,
+  FileSpreadsheet,
+  Award,
 } from 'lucide-react';
 import { Exam, PerformanceSummary, LanguageCode, DailyQuiz } from '../types';
 import { dbStore } from '../services/dbStore';
@@ -29,7 +33,6 @@ interface StudentDashboardViewProps {
 
 export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
   exams = dbStore.getExams(),
-  selectedExamId: propsSelectedExamId,
   onSelectExamId,
   onEnterExamPortal,
   performance = dbStore.getPerformanceSummary('user_student_1'),
@@ -41,20 +44,7 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
   onSelectTab,
   language,
 }) => {
-  const safeExams = (exams || []).filter((e) => e.is_active !== false);
-  const [internalExamId, setInternalExamId] = useState<string>(
-    propsSelectedExamId || (safeExams[0] ? safeExams[0].id : 'exam_shi')
-  );
-
-  const activeExamId = propsSelectedExamId || internalExamId;
-  const currentExam = safeExams.find((e) => e.id === activeExamId) || safeExams[0];
-
-  const handleExamChange = (id: string) => {
-    setInternalExamId(id);
-    if (onSelectExamId) onSelectExamId(id);
-  };
-
-  const handleEnterExam = (id: string) => {
+  const handleEnterExam = (id: string = 'exam_shi') => {
     if (onEnterExamPortal) {
       onEnterExamPortal(id);
     } else if (onSelectExamId) {
@@ -70,7 +60,7 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
 
   const handlePracticeLaunch = () => {
     if (onStartPractice) {
-      onStartPractice({ mode: 'practice', exam_id: activeExamId });
+      onStartPractice({ mode: 'practice', exam_id: 'exam_shi' });
     } else {
       handleTabChange('practice');
     }
@@ -84,116 +74,149 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
     }
   };
 
+  const totalQuestionsCount = dbStore.getQuestions({ exam_id: 'exam_shi' }).length || 793;
+  const totalNotesCount = dbStore.getStudyMaterials('exam_shi').length || 18;
+
   return (
-    <div className="space-y-6 pb-12">
-      {/* Top Welcome Banner - Natural Tones Earthy Gradient */}
-      <div className="bg-gradient-to-r from-[var(--sage-dark)] via-[var(--sage)] to-[var(--bark-light)] text-white rounded-3xl p-6 sm:p-8 shadow-md relative overflow-hidden">
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div>
-            <div className="flex items-center gap-2 text-[var(--leaf-light)] text-xs font-semibold uppercase tracking-widest mb-1">
-              <span>Welcome Back 👋</span>
-              <span>•</span>
-              <span className="flex items-center gap-1 text-[var(--cream)] font-bold">
-                <Flame size={14} className="fill-[var(--clay)] text-[var(--clay)]" /> 5 Day Streak
+    <div className="relative space-y-6 pb-12">
+      {/* Subtle, standard background watermark across dashboard (light transparency) */}
+      <div 
+        aria-hidden="true" 
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-[0.035] dark:opacity-[0.06] select-none"
+      >
+        <img
+          src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1920&q=80"
+          alt=""
+          referrerPolicy="no-referrer"
+          className="w-full h-full object-cover filter contrast-125"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[var(--cream)]/60 to-[var(--cream)]" />
+      </div>
+
+      {/* =========================================================================
+          GRAND HIGHLIGHTED HERO BANNER: CBT-SHI & HAJ TRAINER (ATTRACTIVE & PROMINENT)
+         ========================================================================= */}
+      <div className="relative z-10 overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900 text-white shadow-xl border border-emerald-600/40 p-6 sm:p-8 md:p-10">
+        {/* Soft, beautiful Haj sacred background photo with light transparency & gentle blend */}
+        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1920&q=80"
+            alt="Makkah Holy Kaaba & Grand Mosque"
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover object-center opacity-25 mix-blend-luminosity scale-105 transform transition duration-1000"
+          />
+          {/* Subtle gradient overlays so text remains 100% crisp and readable */}
+          <div className="absolute inset-0 bg-gradient-to-r from-emerald-950/90 via-teal-950/80 to-slate-950/85" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-emerald-900/30" />
+        </div>
+
+        {/* Ambient atmospheric glows */}
+        <div className="absolute top-0 right-0 -mr-16 -mt-16 w-96 h-96 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none z-0" />
+        <div className="absolute bottom-0 left-1/4 -mb-20 w-80 h-80 rounded-full bg-amber-500/15 blur-3xl pointer-events-none z-0" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent pointer-events-none z-0" />
+
+        <div className="relative z-10 space-y-6">
+          {/* Top badges & Live Streak */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/40 shadow-xs">
+                <ShieldCheck size={14} className="text-amber-300" />
+                HCoI & MoMA Official Pattern
+              </span>
+              <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-500/25 text-emerald-200 border border-emerald-400/30">
+                <Sparkles size={13} className="text-emerald-300" />
+                Circular No. 07 Syllabus
+              </span>
+              <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-slate-200 border border-white/10">
+                <Award size={13} className="text-amber-400" />
+                Selection & Certification 2026
               </span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white tracking-tight">
-              Ready to ace your target exam?
-            </h2>
-            <p className="text-[var(--mist-light)] text-sm mt-1 max-w-xl">
-              Select any target exam below to enter its dedicated workspace with exclusive study materials, question practice, and tests.
-            </p>
+
+            <div className="flex items-center gap-2 text-xs font-semibold bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full text-emerald-100 border border-white/15">
+              <Flame size={15} className="fill-amber-400 text-amber-400" />
+              <span>5 Day Study Streak</span>
+            </div>
           </div>
-        </div>
-      </div>
 
-      {/* DIRECT EXAM PORTALS GRID - Click to enter isolated exam environment */}
-      <div className="space-y-3">
-        <div className="flex items-center justify-between">
-          <div>
-            <h3 className="text-lg font-serif font-bold text-[var(--bark)] flex items-center gap-2">
-              <span>
-                {language === 'hi'
-                  ? 'अपनी लक्षित परीक्षा चुनें (Select Your Target Exam)'
-                  : language === 'mr'
-                  ? 'आपली लक्ष्य परीक्षा निवडा (Select Your Target Exam)'
-                  : 'Select Your Target Exam'}
-              </span>
-            </h3>
-            <p className="text-xs text-[var(--bark-muted)]">
-              Entering an exam displays only its dedicated study materials, questions with instant solutions, and tests.
-            </p>
-          </div>
-          <span className="text-[10px] bg-[var(--sage)]/10 text-[var(--sage-dark)] font-extrabold px-3 py-1 rounded-full uppercase hidden sm:inline-block">
-            {safeExams.length} Available Portals
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {safeExams.map((exam) => {
-            const qCount = dbStore.getQuestions({ exam_id: exam.id }).length;
-            const matCount = dbStore.getStudyMaterials(exam.id).length;
-            const isSHI = exam.id === 'exam_shi';
-
-            return (
-              <div
-                key={exam.id}
-                onClick={() => handleEnterExam(exam.id)}
-                className={`p-5 rounded-3xl border transition flex flex-col justify-between cursor-pointer group shadow-sm hover:shadow-md ${
-                  isSHI
-                    ? 'bg-gradient-to-b from-[var(--cream-card)] to-[var(--mist-light)] border-[var(--sage)] ring-2 ring-[var(--sage)]/30'
-                    : 'bg-[var(--cream-card)] border-[var(--mist)] hover:border-[var(--sage)]'
-                }`}
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-3xl p-2 bg-[var(--mist)]/40 rounded-2xl group-hover:scale-110 transition">
-                      {exam.logo || '🎓'}
-                    </span>
-                    <span className="text-[10px] font-extrabold bg-[var(--sage)]/10 text-[var(--sage-dark)] px-2.5 py-1 rounded-lg uppercase">
-                      {exam.category}
-                    </span>
-                  </div>
-
-                  <div>
-                    <div className="flex items-center gap-1.5">
-                      <h4 className="font-serif font-bold text-base text-[var(--bark)] group-hover:text-[var(--sage)] transition">
-                        {exam.short_name}
-                      </h4>
-                      {isSHI && (
-                        <span className="text-[9px] bg-[var(--clay)] text-white font-extrabold px-1.5 py-0.5 rounded-md uppercase">
-                          Featured
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-xs text-[var(--bark-muted)] mt-1 line-clamp-2 leading-relaxed">
-                      {exam.description}
-                    </p>
-                  </div>
+          {/* Main Title & Hero Content */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-8 space-y-4">
+              <div className="flex items-center gap-3.5">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 flex items-center justify-center text-3xl sm:text-4xl shadow-xl border-2 border-amber-300/80 shrink-0">
+                  🕋
                 </div>
-
-                <div className="pt-4 mt-4 border-t border-[var(--mist)] flex items-center justify-between">
-                  <div className="text-[11px] text-[var(--bark-muted)]">
-                    <strong className="text-[var(--bark)]">{qCount}</strong> Questions •{' '}
-                    <strong className="text-[var(--bark)]">{matCount}</strong> Notes
+                <div>
+                  <div className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-emerald-300">
+                    State Haj Inspector & State Haj Trainer
                   </div>
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleEnterExam(exam.id);
-                    }}
-                    className="bg-[var(--sage)] hover:bg-[var(--sage-dark)] text-white font-bold text-xs px-3.5 py-1.5 rounded-xl flex items-center gap-1 shadow-xs transition"
-                  >
-                    <span>Enter Portal →</span>
-                  </button>
+                  <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-extrabold text-white tracking-tight leading-tight">
+                    CBT-SHI & Haj Trainer Examination Portal
+                  </h1>
                 </div>
               </div>
-            );
-          })}
+
+              <p className="text-sm sm:text-base text-emerald-100/90 leading-relaxed max-w-2xl font-light">
+                Comprehensive training & CBT preparation workspace featuring <strong className="font-semibold text-white">{totalQuestionsCount}+ high-yield scenario MCQs</strong>, 8 syllabus modules, instant bilingual solutions, and 170-Marks official blueprint mock tests.
+              </p>
+
+              {/* KPI Counters Grid */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1 max-w-2xl">
+                <div className="bg-emerald-900/60 backdrop-blur-sm border border-emerald-700/60 rounded-2xl p-3.5 text-center shadow-inner">
+                  <div className="text-2xl font-bold font-mono text-amber-300">{totalQuestionsCount}+</div>
+                  <div className="text-[11px] font-medium text-emerald-200">Curated MCQs</div>
+                </div>
+                <div className="bg-emerald-900/60 backdrop-blur-sm border border-emerald-700/60 rounded-2xl p-3.5 text-center shadow-inner">
+                  <div className="text-2xl font-bold font-mono text-white">8</div>
+                  <div className="text-[11px] font-medium text-emerald-200">Core Modules</div>
+                </div>
+                <div className="bg-emerald-900/60 backdrop-blur-sm border border-emerald-700/60 rounded-2xl p-3.5 text-center shadow-inner">
+                  <div className="text-2xl font-bold font-mono text-amber-300">170 M</div>
+                  <div className="text-[11px] font-medium text-emerald-200">CBT Pattern (60 Qs)</div>
+                </div>
+                <div className="bg-emerald-900/60 backdrop-blur-sm border border-emerald-700/60 rounded-2xl p-3.5 text-center shadow-inner">
+                  <div className="text-2xl font-bold font-mono text-white">EN • HI</div>
+                  <div className="text-[11px] font-medium text-emerald-200">Bilingual Support</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Quick Action Box inside Hero */}
+            <div className="lg:col-span-4 bg-emerald-900/50 backdrop-blur-md border border-emerald-500/40 rounded-2xl p-5 space-y-3 shadow-2xl">
+              <div className="text-xs font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5 pb-1 border-b border-emerald-700/50">
+                <Zap size={14} className="text-amber-400" />
+                Quick Launch Actions
+              </div>
+
+              <button
+                onClick={() => handleEnterExam('exam_shi')}
+                className="w-full bg-gradient-to-r from-amber-400 via-amber-500 to-amber-400 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold text-sm py-3.5 px-4 rounded-xl shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2 group cursor-pointer"
+              >
+                <span>Enter Dedicated Exam Portal</span>
+                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+              </button>
+
+              <button
+                onClick={() => handleTestLaunch('test_shi_cbt_170')}
+                className="w-full bg-white/15 hover:bg-white/25 text-white font-bold text-xs py-3 px-4 rounded-xl border border-white/20 transition flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Clock size={15} className="text-emerald-300" />
+                <span>Start 170-Marks CBT Mock (120 Min)</span>
+              </button>
+
+              <button
+                onClick={() => handleTabChange('study_material')}
+                className="w-full bg-emerald-950/70 hover:bg-emerald-950 text-emerald-200 font-semibold text-xs py-2.5 px-4 rounded-xl border border-emerald-700/50 transition flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <BookOpen size={14} className="text-emerald-400" />
+                <span>Browse 8 Modules Syllabus & Notes</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Main Grid Section */}
+      {/* Main Content Grid Section */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Left 2 Cols */}
         <div className="md:col-span-2 space-y-6">
@@ -213,10 +236,10 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
                   </span>
                 </div>
                 <h3 className="text-lg font-serif font-bold text-[var(--bark)] mt-0.5">
-                  {dailyQuiz?.title || "Today's Daily Challenge Quiz"}
+                  {dailyQuiz?.title || "CBT-SHI Daily Challenge Quiz"}
                 </h3>
                 <p className="text-xs text-[var(--bark-muted)] mt-1">
-                  Complete today's daily quiz to maintain your 🔥 5-Day streak and earn +50 XP.
+                  Sharpen your Haj Inspector scenario instincts and maintain your 🔥 5-Day streak (+50 XP).
                 </p>
               </div>
             </div>
@@ -282,12 +305,12 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
             </div>
           </div>
 
-          {/* Recommended Tests */}
+          {/* Recommended CBT Tests for SHI */}
           <div className="bg-[var(--cream-card)] rounded-2xl border border-[var(--mist)] p-6 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-serif font-bold text-[var(--bark)] flex items-center gap-2">
                 <Sparkles className="text-[var(--clay)]" size={19} />
-                <span>Recommended Mock Tests for {currentExam?.short_name || 'MAHATET'}</span>
+                <span>Recommended CBT Mock Tests for CBT-SHI & Haj Trainer</span>
               </h3>
               <button
                 onClick={() => handleTabChange('test_series')}
@@ -298,47 +321,49 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
             </div>
 
             <div className="space-y-3">
+              {/* Test 1 */}
               <div className="p-4 rounded-xl border border-[var(--mist)] hover:border-[var(--sage)] transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--mist-light)]">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-extrabold bg-[var(--sage)]/10 text-[var(--sage)] px-2 py-0.5 rounded">
-                      FULL MOCK
+                    <span className="text-[10px] font-extrabold bg-amber-500/20 text-amber-800 dark:text-amber-300 px-2 py-0.5 rounded border border-amber-400/40">
+                      OFFICIAL BLUEPRINT
                     </span>
-                    <span className="text-xs text-[var(--bark-muted)]">150 Mins • 150 Marks</span>
+                    <span className="text-xs text-[var(--bark-muted)] font-mono">120 Mins • 170 Marks • 60 Qs</span>
                   </div>
                   <h4 className="font-serif font-bold text-sm text-[var(--bark)] mt-1">
-                    {currentExam?.short_name || 'MAHATET'} Full Paper 1 Mock Test
+                    CBT-SHI Official Full Mock Test (Circular No. 07)
                   </h4>
                   <p className="text-xs text-[var(--bark-muted)] mt-0.5">
-                    Covers Child Dev, Mathematics, Marathi, English, and EVS.
+                    Section A (40 Qs × 2 Marks = 80 M) + Section B (20 Qs × 4 Marks = 80 M) with exact negative marking.
                   </p>
                 </div>
                 <button
-                  onClick={() => handleTestLaunch('test_mahatet_mock_1')}
-                  className="bg-[var(--sage)] hover:bg-[var(--sage-dark)] text-white font-bold text-xs px-4 py-2 rounded-xl shrink-0"
+                  onClick={() => handleTestLaunch('test_shi_cbt_170')}
+                  className="bg-[var(--sage)] hover:bg-[var(--sage-dark)] text-white font-bold text-xs px-4 py-2 rounded-xl shrink-0 transition"
                 >
                   Start Test
                 </button>
               </div>
 
+              {/* Test 2 */}
               <div className="p-4 rounded-xl border border-[var(--mist)] hover:border-[var(--sage)] transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--mist-light)]">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-extrabold bg-[var(--sage)]/10 text-[var(--sage)] px-2 py-0.5 rounded">
-                      SUBJECT TEST
+                    <span className="text-[10px] font-extrabold bg-[var(--sage)]/15 text-[var(--sage-dark)] px-2 py-0.5 rounded">
+                      SECTION B SCENARIO
                     </span>
-                    <span className="text-xs text-[var(--bark-muted)]">30 Mins • Mathematics</span>
+                    <span className="text-xs text-[var(--bark-muted)] font-mono">45 Mins • 80 Marks • 20 Qs</span>
                   </div>
                   <h4 className="font-serif font-bold text-sm text-[var(--bark)] mt-1">
-                    Mathematics & Pedagogy Practice Mock
+                    Case Studies, Conflict Resolution & Medical Scenarios
                   </h4>
                   <p className="text-xs text-[var(--bark-muted)] mt-0.5">
-                    Speed & accuracy booster for math calculations.
+                    Mina fire drill, heat exhaustion triage, lost pilgrim tracing & elderly support management.
                   </p>
                 </div>
                 <button
-                  onClick={() => handleTestLaunch('test_mahatet_mock_2')}
-                  className="bg-[var(--sage)] hover:bg-[var(--sage-dark)] text-white font-bold text-xs px-4 py-2 rounded-xl shrink-0"
+                  onClick={() => handleTestLaunch('test_shi_scenario_1')}
+                  className="bg-[var(--sage)] hover:bg-[var(--sage-dark)] text-white font-bold text-xs px-4 py-2 rounded-xl shrink-0 transition"
                 >
                   Start Test
                 </button>
@@ -394,16 +419,16 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
             {/* Weak Topics Widget */}
             <div className="pt-2">
               <div className="text-xs font-bold text-[var(--bark)] mb-2 flex items-center justify-between">
-                <span>Weak Topics Identified</span>
-                <span className="text-[10px] text-[var(--clay)] font-extrabold">Needs Review</span>
+                <span>Modules Needing Review</span>
+                <span className="text-[10px] text-[var(--clay)] font-extrabold">Priority</span>
               </div>
               <div className="space-y-2">
                 <div className="p-2.5 bg-[var(--mist-light)] rounded-xl border border-[var(--mist)] flex items-center justify-between">
                   <div>
                     <div className="text-xs font-semibold text-[var(--bark)]">
-                      Profit & Loss
+                      Haj Suvidha App & Portals
                     </div>
-                    <div className="text-[10px] text-[var(--clay)]">Accuracy: 48%</div>
+                    <div className="text-[10px] text-[var(--clay)]">Accuracy: 58%</div>
                   </div>
                   <button
                     onClick={handlePracticeLaunch}
@@ -415,9 +440,9 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
                 <div className="p-2.5 bg-[var(--mist-light)] rounded-xl border border-[var(--mist)] flex items-center justify-between">
                   <div>
                     <div className="text-xs font-semibold text-[var(--bark)]">
-                      Child Development Theories
+                      First Aid & Heat Stroke Triage
                     </div>
-                    <div className="text-[10px] text-[var(--clay)]">Accuracy: 52%</div>
+                    <div className="text-[10px] text-[var(--clay)]">Accuracy: 64%</div>
                   </div>
                   <button
                     onClick={handlePracticeLaunch}
@@ -431,22 +456,23 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
           </div>
 
           {/* Quick Study Material Flashcard */}
-          <div className="bg-[var(--sage)] text-white rounded-2xl p-5 shadow-sm">
-            <div className="flex items-center gap-2 text-[var(--leaf-light)] text-xs font-bold uppercase tracking-wider mb-2">
+          <div className="bg-gradient-to-br from-[var(--sage-dark)] to-[var(--sage)] text-white rounded-2xl p-5 shadow-sm space-y-2.5">
+            <div className="flex items-center gap-2 text-[var(--leaf-light)] text-xs font-bold uppercase tracking-wider">
               <BookOpen size={15} />
-              <span>Study Material Note</span>
+              <span>Key Guideline Revision</span>
             </div>
             <h4 className="font-serif font-bold text-sm text-white">
-              Percentage to Fraction Conversion Sheet
+              Haj Suvidha SOS & Lost Pilgrim Protocol
             </h4>
-            <p className="text-xs text-[var(--mist-light)] mt-1 line-clamp-2">
-              Memorize 1/3 = 33.33%, 1/8 = 12.5% to calculate profit and loss problems 2x faster in MAHATET.
+            <p className="text-xs text-[var(--mist-light)] leading-relaxed">
+              When an SOS alert is triggered in Mina, immediately verify the pilgrim's Wristband RFID / QR Code, GPS coordinates on the Inspector dashboard, and notify the nearest sector Maktab office.
             </p>
             <button
               onClick={() => handleTabChange('study_material')}
-              className="mt-3 bg-[var(--cream)] text-[var(--sage-dark)] font-bold text-xs px-3 py-1.5 rounded-lg shadow-sm hover:bg-[var(--mist-light)] transition"
+              className="mt-2 bg-[var(--cream)] text-[var(--sage-dark)] font-bold text-xs px-3.5 py-1.5 rounded-lg shadow-sm hover:bg-[var(--mist-light)] transition inline-flex items-center gap-1"
             >
-              Read Full Formulas →
+              <span>Read Full Guidelines</span>
+              <ArrowRight size={13} />
             </button>
           </div>
         </div>

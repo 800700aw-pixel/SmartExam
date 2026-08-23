@@ -215,8 +215,8 @@ export const ExamPortalView: React.FC<ExamPortalViewProps> = ({
   userRole = 'student',
 }) => {
   const [activeSubTab, setActiveSubTab] = useState<
-    'materials' | 'interactive_practice' | 'mock_tests' | 'syllabus' | 'performance'
-  >('materials');
+    'interactive_practice' | 'mock_tests' | 'syllabus' | 'performance'
+  >('interactive_practice');
 
   const [isGeneratingCBT, setIsGeneratingCBT] = useState(false);
 
@@ -383,7 +383,18 @@ export const ExamPortalView: React.FC<ExamPortalViewProps> = ({
       </div>
 
       {/* Dedicated Exam Banner */}
-      <div className="bg-gradient-to-r from-[var(--sage-dark)] via-[var(--sage)] to-[var(--bark-light)] text-white rounded-3xl p-6 sm:p-8 shadow-md relative overflow-hidden">
+      <div className="bg-gradient-to-r from-emerald-950 via-teal-900 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-md relative overflow-hidden border border-emerald-600/40">
+        {/* Soft, beautiful Haj background image with light transparency */}
+        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1920&q=80"
+            alt="Makkah Holy Kaaba & Grand Mosque"
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover object-center opacity-25 mix-blend-luminosity scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-emerald-950/90 via-teal-950/80 to-slate-950/85" />
+        </div>
+
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-[var(--leaf-light)] text-xs font-bold uppercase tracking-wider">
@@ -414,10 +425,10 @@ export const ExamPortalView: React.FC<ExamPortalViewProps> = ({
             </div>
             <div className="bg-white/10 backdrop-blur-md px-4 py-3 rounded-2xl border border-white/20 text-center sm:text-left">
               <div className="text-[10px] text-[var(--mist-light)] font-bold uppercase tracking-wider">
-                Study Materials
+                Mock Tests & CBT
               </div>
               <div className="text-lg font-serif font-extrabold text-white mt-0.5">
-                {materials.length} Modules & Notes
+                {tests.length} Full Mocks
               </div>
             </div>
           </div>
@@ -426,18 +437,6 @@ export const ExamPortalView: React.FC<ExamPortalViewProps> = ({
 
       {/* Dedicated Portal Sub-Navigation Tabs */}
       <div className="flex items-center gap-2 overflow-x-auto pb-1 border-b border-[var(--mist)]">
-        <button
-          onClick={() => setActiveSubTab('materials')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs whitespace-nowrap transition ${
-            activeSubTab === 'materials'
-              ? 'bg-[var(--sage)] text-white shadow-sm'
-              : 'text-[var(--bark-muted)] hover:text-[var(--bark)] hover:bg-[var(--mist-light)]'
-          }`}
-        >
-          <BookOpen size={16} />
-          <span>Study Material & Notes ({materials.length})</span>
-        </button>
-
         <button
           onClick={() => setActiveSubTab('interactive_practice')}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs whitespace-nowrap transition ${
@@ -489,249 +488,6 @@ export const ExamPortalView: React.FC<ExamPortalViewProps> = ({
           <span>My Progress</span>
         </button>
       </div>
-
-      {/* ========================================================================= */}
-      {/* SUB-TAB 1: STUDY MATERIAL & NOTES (WITH INTEGRATED QUESTIONS PRACTICE) */}
-      {/* ========================================================================= */}
-      {activeSubTab === 'materials' && (
-        <div className="space-y-6">
-          {/* Header Action Banner */}
-          <div className="bg-[var(--cream-card)] border border-[var(--mist)] rounded-2xl p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div>
-              <h2 className="text-lg font-serif font-bold text-[var(--bark)] flex items-center gap-2">
-                <BookOpen className="text-[var(--sage)]" size={20} />
-                <span>{exam.short_name} Official Study Materials & Guidelines</span>
-              </h2>
-              <p className="text-xs text-[var(--bark-muted)] mt-0.5">
-                Comprehensive notes, policy acts, rules, and instant topic-wise question solving.
-              </p>
-            </div>
-
-            <button
-              onClick={() => setActiveSubTab('interactive_practice')}
-              className="bg-[var(--sage)] hover:bg-[var(--sage-dark)] text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-2 shrink-0 transition"
-            >
-              <Zap size={15} />
-              <span>Practice All {allQuestions.length} Questions with Instant Solutions →</span>
-            </button>
-          </div>
-
-          {/* Material Modules Grid & Active Viewer */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Left Col: Module selector */}
-            <div className="lg:col-span-1 space-y-3">
-              <div className="text-xs font-bold text-[var(--bark-muted)] uppercase tracking-wider px-1">
-                Study Modules ({materials.length})
-              </div>
-              {materials.map((mat) => {
-                const isSelected = activeMaterialId === mat.id;
-                const relatedQs = allQuestions.filter(
-                  (q) => q.subject_id === mat.subject_id || q.topic_id === mat.topic_id
-                );
-
-                return (
-                  <div
-                    key={mat.id}
-                    onClick={() => setActiveMaterialId(mat.id)}
-                    className={`p-4 rounded-2xl border cursor-pointer transition text-left ${
-                      isSelected
-                        ? 'bg-[var(--mist-light)] border-[var(--sage)] shadow-sm'
-                        : 'bg-[var(--cream-card)] border-[var(--mist)] hover:border-[var(--sage)]'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-[10px] font-extrabold bg-[var(--sage)]/10 text-[var(--sage-dark)] px-2 py-0.5 rounded uppercase">
-                        {mat.type || 'GUIDELINES'}
-                      </span>
-                      <span className="text-[10px] font-bold text-[var(--clay)]">
-                        {relatedQs.length} Qs Attached
-                      </span>
-                    </div>
-                    <h3 className="font-serif font-bold text-sm text-[var(--bark)] line-clamp-2">
-                      {mat.title}
-                    </h3>
-                    <p className="text-xs text-[var(--bark-muted)] mt-1 line-clamp-2">
-                      {mat.description}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Right 2 Cols: Active Material Note Detail + Topic Question Practice */}
-            <div className="lg:col-span-2 space-y-6">
-              {materials.find((m) => m.id === activeMaterialId) ? (
-                (() => {
-                  const activeMat = materials.find((m) => m.id === activeMaterialId)!;
-                  const relatedQs = allQuestions.filter(
-                    (q) => q.subject_id === activeMat.subject_id || q.topic_id === activeMat.topic_id
-                  );
-
-                  return (
-                    <div className="bg-[var(--cream-card)] rounded-3xl border border-[var(--mist)] p-6 sm:p-8 space-y-6 shadow-sm">
-                      <div className="border-b border-[var(--mist)] pb-4 space-y-2">
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-[var(--sage)] uppercase tracking-wider">
-                            Official Module Note
-                          </span>
-                          <span className="text-xs text-[var(--bark-muted)]">
-                            Language: English / Hindi / Marathi
-                          </span>
-                        </div>
-                        <h2 className="text-xl font-serif font-bold text-[var(--bark)]">
-                          {activeMat.title}
-                        </h2>
-                        <p className="text-xs text-[var(--bark-muted)] leading-relaxed">
-                          {activeMat.description}
-                        </p>
-                      </div>
-
-                      {/* Content Body */}
-                      <div className="prose dark:prose-invert max-w-none text-xs sm:text-sm text-[var(--bark)] leading-relaxed space-y-4 bg-[var(--mist-light)]/60 p-5 rounded-2xl border border-[var(--mist)] font-sans">
-                        <MathText text={activeMat.content_body || activeMat.content || ''} />
-                      </div>
-
-                      {/* Attached Practice Questions Section */}
-                      {relatedQs.length > 0 && (
-                        <div className="pt-4 border-t border-[var(--mist)] space-y-4">
-                          <div className="flex items-center justify-between">
-                            <div>
-                              <h3 className="font-serif font-bold text-base text-[var(--bark)] flex items-center gap-2">
-                                <Zap size={18} className="text-[var(--clay)]" />
-                                <span>Practice Questions for this Topic ({relatedQs.length} Qs)</span>
-                              </h3>
-                              <p className="text-xs text-[var(--bark-muted)] mt-0.5">
-                                Instant answer verification & multilingual solution on click.
-                              </p>
-                            </div>
-                            <button
-                              onClick={() => {
-                                setSelectedSubjectFilter(activeMat.subject_id || 'all');
-                                setActiveSubTab('interactive_practice');
-                              }}
-                              className="text-xs font-bold text-[var(--sage)] hover:underline"
-                            >
-                              Open Full Screen →
-                            </button>
-                          </div>
-
-                          <div className="space-y-4">
-                            {relatedQs.slice(0, 3).map((q, idx) => {
-                              const selected = userAnswers[q.id];
-                              const isCorrect =
-                                selected && selected.toLowerCase() === (q.correct_answer || 'a').toLowerCase();
-                              const isWrong = selected && !isCorrect;
-                              const qText =
-                                q.translations?.[language]?.question_text || q.question_text;
-                              const qExpl =
-                                q.translations?.[language]?.explanation || q.explanation;
-
-                              return (
-                                <div
-                                  key={q.id}
-                                  className="p-5 rounded-2xl border border-[var(--mist)] bg-[var(--mist-light)] space-y-3"
-                                >
-                                  <div className="flex items-center justify-between text-xs text-[var(--bark-muted)] font-semibold">
-                                    <span>Question #{idx + 1} ({q.id.toUpperCase()})</span>
-                                    {selected && (
-                                      <span
-                                        className={`font-bold px-2 py-0.5 rounded text-[10px] ${
-                                          isCorrect
-                                            ? 'bg-emerald-100 text-emerald-800'
-                                            : 'bg-rose-100 text-rose-800'
-                                        }`}
-                                      >
-                                        {isCorrect ? '✓ CORRECT (+1 Mark)' : '✗ WRONG'}
-                                      </span>
-                                    )}
-                                  </div>
-
-                                  <div className="font-bold text-sm text-[var(--bark)] leading-relaxed">
-                                    <MathText text={qText} />
-                                  </div>
-
-                                  {/* Options */}
-                                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                                    {['a', 'b', 'c', 'd'].map((key) => {
-                                      const optText =
-                                        q.translations?.[language]?.[
-                                          `option_${key}` as keyof typeof q.translations.en
-                                        ] || (q as any)[`option_${key}`];
-
-                                      if (!optText) return null;
-
-                                      const isOptSelected = selected === key;
-                                      const isOptCorrect =
-                                        (q.correct_answer || 'a').toLowerCase() === key;
-
-                                      let btnStyle =
-                                        'bg-[var(--cream-card)] border-[var(--mist)] text-[var(--bark)] hover:border-[var(--sage)]';
-
-                                      if (selected) {
-                                        if (isOptCorrect) {
-                                          btnStyle =
-                                            'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold';
-                                        } else if (isOptSelected) {
-                                          btnStyle =
-                                            'bg-rose-50 border-rose-500 text-rose-900 font-bold';
-                                        }
-                                      }
-
-                                      return (
-                                        <button
-                                          key={key}
-                                          onClick={() => handleSelectOption(q.id, key)}
-                                          className={`p-3 rounded-xl border text-left text-xs flex items-center gap-2 transition ${btnStyle}`}
-                                        >
-                                          <span className="w-5 h-5 rounded-lg bg-[var(--mist)] flex items-center justify-center font-bold text-[10px] uppercase shrink-0">
-                                            {key}
-                                          </span>
-                                          <span className="flex-1">
-                                            <MathText text={optText} />
-                                          </span>
-                                        </button>
-                                      );
-                                    })}
-                                  </div>
-
-                                  {/* Instant Explanation Reveal */}
-                                  {selected && (
-                                    <div className="p-3.5 bg-[var(--cream-card)] rounded-xl border border-[var(--mist)] space-y-2 mt-2">
-                                      <div className="flex items-center justify-between text-xs font-bold">
-                                        <span className="text-[var(--sage)] flex items-center gap-1">
-                                          <CheckCircle2 size={15} /> Correct Answer: Option{' '}
-                                          {(q.correct_answer || 'A').toUpperCase()}
-                                        </span>
-                                        <button
-                                          onClick={() => handleResetAnswer(q.id)}
-                                          className="text-[10px] text-[var(--bark-muted)] hover:underline flex items-center gap-1"
-                                        >
-                                          <RotateCcw size={12} /> Reset
-                                        </button>
-                                      </div>
-                                      <p className="text-xs text-[var(--bark)] leading-relaxed">
-                                        <MathText text={qExpl} />
-                                      </p>
-                                    </div>
-                                  )}
-                                </div>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })()
-              ) : (
-                <div className="p-12 text-center text-sm text-[var(--bark-muted)] bg-[var(--cream-card)] rounded-3xl border border-[var(--mist)]">
-                  Select a module from the left to read notes and practice questions.
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* ========================================================================= */}
       {/* SUB-TAB 2: INTERACTIVE QUESTION PRACTICE (ALL 133 QUESTIONS WITH INSTANT ANSWER REVEAL) */}
