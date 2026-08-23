@@ -83,9 +83,9 @@ export default function App() {
   const [isAiGenerating, setIsAiGenerating] = useState<boolean>(false);
   const [aiGenSuccessMsg, setAiGenSuccessMsg] = useState<string | null>(null);
 
-  // Ensure browser tab title is SmartExam
+  // Ensure browser tab title is CBT-SHI & Haj Trainer
   useEffect(() => {
-    document.title = 'SmartExam';
+    document.title = 'CBT-SHI & Haj Trainer';
   }, []);
 
   // Keyboard shortcut listener for Staff/Admin Access (Alt + A)

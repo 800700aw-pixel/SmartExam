@@ -17,8 +17,9 @@ export const PreviousPapersView: React.FC<PreviousPapersViewProps> = ({
   onStartOnlineTest,
   onStartPaperTest,
 }) => {
-  const safePapers = papers || [];
-  const safeExams = exams || [];
+  const safeExams = (exams || []).filter((e) => e.is_active !== false);
+  const activeExamIds = new Set(safeExams.map((e) => e.id));
+  const safePapers = (papers || []).filter((p) => !p.exam_id || activeExamIds.has(p.exam_id));
   return (
     <div className="space-y-6 pb-12">
       <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">

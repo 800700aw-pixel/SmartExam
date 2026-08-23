@@ -45,16 +45,16 @@ export const PracticeSession: React.FC<PracticeSessionProps> = ({
   bookmarkedQuestionIds = [],
 }) => {
   const [practiceLang, setPracticeLang] = useState<ViewLanguage>(
-    language === 'ur' ? 'ur' : language === 'hi' ? 'hi' : language === 'mr' ? 'mr' : 'bilingual'
+    language === 'hi' ? 'hi' : language === 'mr' ? 'mr' : 'bilingual'
   );
 
   React.useEffect(() => {
-    if (language === 'ur') {
-      setPracticeLang('ur');
-    } else if (language === 'hi') {
+    if (language === 'hi') {
       setPracticeLang('hi');
     } else if (language === 'mr') {
       setPracticeLang('mr');
+    } else if (language === 'en') {
+      setPracticeLang('en');
     }
   }, [language]);
   const questions = propQuestions && propQuestions.length > 0
@@ -218,16 +218,6 @@ export const PracticeSession: React.FC<PracticeSessionProps> = ({
             }`}
           >
             मराठी
-          </button>
-          <button
-            onClick={() => setPracticeLang('ur')}
-            className={`text-[11px] font-bold px-2.5 py-1 rounded-lg transition ${
-              practiceLang === 'ur'
-                ? 'bg-indigo-600 text-white shadow-xs'
-                : 'text-slate-600 dark:text-slate-400'
-            }`}
-          >
-            اردو
           </button>
         </div>
 

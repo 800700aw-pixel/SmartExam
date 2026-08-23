@@ -1,6 +1,7 @@
 {
-  "name": "SmartExam",
-  "description": "Complete competitive exam preparation platform with practice, mock tests, AI question generator, multi-language support (English, Marathi, Hindi, Urdu RTL), offline PWA, and comprehensive admin panel.",
+  "name": "CBT-SHI & Haj Trainer",
+  "description": "Comprehensive CBT exam preparation & training portal for State Haj Inspector (SHI) & Haj Trainer candidates by Haj Committee of India (HCoI) & MoMA with real exam blueprint, scenario-based MCQs, bilingual English/Hindi/Marathi practice & 170-marks official mock tests.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
+

@@ -70,7 +70,7 @@ class DatabaseStore {
           const examMap = new Map<string, Exam>((parsed.exams || []).map((e: Exam) => [e.id, e]));
           SEED_EXAMS.forEach((se) => {
             const existing = examMap.get(se.id);
-            examMap.set(se.id, existing ? { ...existing, ...se } : se);
+            examMap.set(se.id, existing ? { ...existing, ...se, is_active: se.is_active } : se);
           });
           parsed.exams = Array.from(examMap.values());
 
@@ -211,8 +211,9 @@ class DatabaseStore {
   }
 
   // EXAMS
-  getExams(): Exam[] {
-    return this.db.exams;
+  getExams(includeInactive = false): Exam[] {
+    if (includeInactive) return this.db.exams;
+    return this.db.exams.filter((e) => e.is_active !== false);
   }
 
   getExamById(id: string): Exam | undefined {

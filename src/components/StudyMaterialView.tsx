@@ -350,20 +350,15 @@ export const StudyMaterialView: React.FC<StudyMaterialViewProps> = ({
                   const viewLang: ViewLanguage = (language as ViewLanguage) || 'bilingual';
                   const qDisplay = getQuestionTextDisplay(currentQ, viewLang);
                   const explDisplay = getExplanationDisplay(currentQ, viewLang);
-                  const isUrdu = isUrduOrArabicText(qDisplay.primary) || viewLang === 'ur';
 
                   return (
                     <>
                       <div
-                        dir={isUrdu ? 'rtl' : 'ltr'}
-                        className={`text-base sm:text-lg font-serif font-bold text-[var(--bark)] leading-relaxed ${
-                          isUrdu ? 'text-right font-sans' : ''
-                        }`}
+                        className="text-base sm:text-lg font-serif font-bold text-[var(--bark)] leading-relaxed"
                       >
                         <MathText text={qDisplay.primary} />
                         {qDisplay.secondary && (
                           <div
-                            dir={isUrduOrArabicText(qDisplay.secondary) ? 'rtl' : 'ltr'}
                             className="mt-2 text-sm text-[var(--bark-muted)] font-normal border-t border-[var(--mist)] pt-2"
                           >
                             <MathText text={qDisplay.secondary} />
@@ -381,7 +376,6 @@ export const StudyMaterialView: React.FC<StudyMaterialViewProps> = ({
                           const isThisSelected = selected === key;
                           const isThisCorrect =
                             (currentQ.correct_answer || 'a').toLowerCase().trim() === key;
-                          const isOptUrdu = isUrduOrArabicText(optDisplay.primary) || viewLang === 'ur';
 
                           let style =
                             'border-[var(--mist)] bg-[var(--mist-light)] text-[var(--bark)] hover:border-[var(--sage)]';
@@ -414,8 +408,7 @@ export const StudyMaterialView: React.FC<StudyMaterialViewProps> = ({
                                 {key}
                               </div>
                               <div
-                                dir={isOptUrdu ? 'rtl' : 'ltr'}
-                                className={`flex-1 text-sm sm:text-base leading-relaxed ${isOptUrdu ? 'text-right' : ''}`}
+                                className="flex-1 text-sm sm:text-base leading-relaxed"
                               >
                                 <MathText text={optDisplay.primary} />
                                 {optDisplay.secondary && (
@@ -449,12 +442,11 @@ export const StudyMaterialView: React.FC<StudyMaterialViewProps> = ({
                             >
                               {userAnswers[currentQ.id].toLowerCase() ===
                               (currentQ.correct_answer || 'a').toLowerCase()
-                                ? (viewLang === 'ur' ? '✓ درست جواب (Correct)!' : '✓ Correct Answer!')
-                                : (viewLang === 'ur' ? '✗ غلط انتخاب (Incorrect)' : '✗ Incorrect Choice')}
+                                ? '✓ Correct Answer!'
+                                : '✗ Incorrect Choice'}
                             </span>
                             <span className="text-xs font-bold text-[var(--sage-dark)]">
-                              {viewLang === 'ur' ? 'سرکاری جواب کلید: آپشن ' : 'Correct Option: '}
-                              {(currentQ.correct_answer || 'A').toUpperCase()}
+                              Correct Option: {(currentQ.correct_answer || 'A').toUpperCase()}
                             </span>
                             <button
                               onClick={() => handleResetAnswer(currentQ.id)}
@@ -465,10 +457,7 @@ export const StudyMaterialView: React.FC<StudyMaterialViewProps> = ({
                           </div>
 
                           <p
-                            dir={isUrduOrArabicText(explDisplay.primary) || viewLang === 'ur' ? 'rtl' : 'ltr'}
-                            className={`text-xs sm:text-sm text-[var(--bark)] leading-relaxed ${
-                              isUrduOrArabicText(explDisplay.primary) || viewLang === 'ur' ? 'text-right' : ''
-                            }`}
+                            className="text-xs sm:text-sm text-[var(--bark)] leading-relaxed"
                           >
                             <MathText text={explDisplay.primary} />
                           </p>

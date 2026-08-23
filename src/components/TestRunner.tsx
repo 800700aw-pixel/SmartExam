@@ -47,22 +47,22 @@ export const TestRunner: React.FC<TestRunnerProps> = ({
   bookmarkedQuestionIds = [],
 }) => {
   const [activeLang, setActiveLang] = useState<ViewLanguage>(
-    initialLanguage === 'ur' ? 'ur' : initialLanguage === 'hi' ? 'hi' : initialLanguage === 'mr' ? 'mr' : 'bilingual'
+    initialLanguage === 'hi' ? 'hi' : initialLanguage === 'mr' ? 'mr' : 'bilingual'
   );
 
   useEffect(() => {
-    if (initialLanguage === 'ur') {
-      setActiveLang('ur');
-    } else if (initialLanguage === 'hi') {
+    if (initialLanguage === 'hi') {
       setActiveLang('hi');
     } else if (initialLanguage === 'mr') {
       setActiveLang('mr');
+    } else if (initialLanguage === 'en') {
+      setActiveLang('en');
     }
   }, [initialLanguage]);
   const test: Test = propTest || (testId ? dbStore.getTestById(testId) : undefined) || {
     id: testId || 'test_demo',
     title: 'Practice Mock Test',
-    exam_id: 'exam_mahatet',
+    exam_id: 'exam_shi',
     paper_id: '',
     description: '',
     duration_minutes: 60,
@@ -331,14 +331,6 @@ export const TestRunner: React.FC<TestRunnerProps> = ({
               }`}
             >
               HI
-            </button>
-            <button
-              onClick={() => setActiveLang('ur')}
-              className={`px-2 py-1 rounded-lg font-bold transition text-[10px] sm:text-xs ${
-                activeLang === 'ur' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              UR
             </button>
           </div>
 

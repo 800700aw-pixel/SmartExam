@@ -20,7 +20,7 @@ export const PracticeBuilder: React.FC<PracticeBuilderProps> = ({
   onStartSession,
   language,
 }) => {
-  const safeExams = exams || [];
+  const safeExams = (exams || []).filter((e) => e.is_active !== false);
   const safeSubjects = subjects || [];
   const safeTopics = topics || [];
 
@@ -252,7 +252,6 @@ export const PracticeBuilder: React.FC<PracticeBuilderProps> = ({
                 <option value="en">English</option>
                 <option value="mr">मराठी (Marathi)</option>
                 <option value="hi">हिंदी (Hindi)</option>
-                <option value="ur">اردو (Urdu)</option>
               </select>
             </div>
           </div>

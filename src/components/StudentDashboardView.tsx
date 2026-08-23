@@ -41,7 +41,7 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
   onSelectTab,
   language,
 }) => {
-  const safeExams = exams || [];
+  const safeExams = (exams || []).filter((e) => e.is_active !== false);
   const [internalExamId, setInternalExamId] = useState<string>(
     propsSelectedExamId || (safeExams[0] ? safeExams[0].id : 'exam_shi')
   );
@@ -113,9 +113,7 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
           <div>
             <h3 className="text-lg font-serif font-bold text-[var(--bark)] flex items-center gap-2">
               <span>
-                {language === 'ur'
-                  ? 'اپنے مطلوبہ امتحان کا انتخاب کریں (Select Target Exam)'
-                  : language === 'hi'
+                {language === 'hi'
                   ? 'अपनी लक्षित परीक्षा चुनें (Select Your Target Exam)'
                   : language === 'mr'
                   ? 'आपली लक्ष्य परीक्षा निवडा (Select Your Target Exam)'

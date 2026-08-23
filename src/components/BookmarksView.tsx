@@ -65,9 +65,8 @@ export const BookmarksView: React.FC<BookmarksViewProps> = ({
       ) : (
         <div className="space-y-4">
           {bookmarkedQuestions.map((q, idx) => {
-            const qDisplay = getQuestionTextDisplay(q, language === 'ur' ? 'ur' : language === 'hi' ? 'hi' : 'bilingual');
-            const explDisplay = getExplanationDisplay(q, language === 'ur' ? 'ur' : language === 'hi' ? 'hi' : 'bilingual');
-            const isUrdu = isUrduOrArabicText(qDisplay.primary) || language === 'ur';
+            const qDisplay = getQuestionTextDisplay(q, language === 'hi' ? 'hi' : language === 'mr' ? 'mr' : 'bilingual');
+            const explDisplay = getExplanationDisplay(q, language === 'hi' ? 'hi' : language === 'mr' ? 'mr' : 'bilingual');
 
             return (
               <div
@@ -88,23 +87,17 @@ export const BookmarksView: React.FC<BookmarksViewProps> = ({
                 </div>
 
                 <div
-                  dir={isUrdu ? 'rtl' : 'ltr'}
-                  className={`text-sm font-semibold text-slate-900 dark:text-white leading-relaxed ${
-                    isUrdu ? 'text-right' : ''
-                  }`}
+                  className="text-sm font-semibold text-slate-900 dark:text-white leading-relaxed"
                 >
                   <MathText text={qDisplay.primary} />
                 </div>
 
                 {explDisplay.primary && (
                   <div
-                    dir={isUrdu ? 'rtl' : 'ltr'}
-                    className={`p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl text-xs space-y-1 ${
-                      isUrdu ? 'text-right' : ''
-                    }`}
+                    className="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl text-xs space-y-1"
                   >
                     <div className="font-bold text-indigo-600">
-                      {isUrdu ? '💡 وضاحت / حل:' : '💡 Solution:'}
+                      💡 Solution:
                     </div>
                     <p className="text-slate-700 dark:text-slate-300">{explDisplay.primary}</p>
                   </div>

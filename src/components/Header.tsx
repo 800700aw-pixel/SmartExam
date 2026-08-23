@@ -69,7 +69,7 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
             <div>
               <h1 className="font-bold text-lg text-slate-900 dark:text-white leading-none tracking-tight">
-                Smart<span className="text-indigo-600 dark:text-indigo-400">Exam</span>
+                CBT-SHI <span className="text-indigo-600 dark:text-indigo-400">&amp; Haj Trainer</span>
               </h1>
               <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-widest block mt-0.5">
                 {getTranslation(language, 'tagline')}
@@ -143,14 +143,6 @@ export const Header: React.FC<HeaderProps> = ({
                 }`}
               >
                 हिंदी (HI)
-              </button>
-              <button
-                onClick={() => onLanguageChange('ur')}
-                className={`w-full text-left px-3 py-1.5 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-700 ${
-                  language === 'ur' ? 'text-indigo-600 font-bold' : 'text-slate-700 dark:text-slate-300'
-                }`}
-              >
-                اردو (UR - RTL)
               </button>
             </div>
           </div>

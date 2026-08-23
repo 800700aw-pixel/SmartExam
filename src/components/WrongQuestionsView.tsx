@@ -65,9 +65,8 @@ export const WrongQuestionsView: React.FC<WrongQuestionsViewProps> = ({
       ) : (
         <div className="space-y-4">
           {wrongQuestions.map((q, idx) => {
-            const qDisplay = getQuestionTextDisplay(q, language === 'ur' ? 'ur' : language === 'hi' ? 'hi' : 'bilingual');
-            const explDisplay = getExplanationDisplay(q, language === 'ur' ? 'ur' : language === 'hi' ? 'hi' : 'bilingual');
-            const isUrdu = isUrduOrArabicText(qDisplay.primary) || language === 'ur';
+            const qDisplay = getQuestionTextDisplay(q, language === 'hi' ? 'hi' : language === 'mr' ? 'mr' : 'bilingual');
+            const explDisplay = getExplanationDisplay(q, language === 'hi' ? 'hi' : language === 'mr' ? 'mr' : 'bilingual');
 
             return (
               <div
@@ -88,19 +87,13 @@ export const WrongQuestionsView: React.FC<WrongQuestionsViewProps> = ({
                 </div>
 
                 <div
-                  dir={isUrdu ? 'rtl' : 'ltr'}
-                  className={`text-sm font-semibold text-slate-900 dark:text-white leading-relaxed ${
-                    isUrdu ? 'text-right' : ''
-                  }`}
+                  className="text-sm font-semibold text-slate-900 dark:text-white leading-relaxed"
                 >
                   <MathText text={qDisplay.primary} />
                 </div>
 
                 <div
-                  dir={isUrdu ? 'rtl' : 'ltr'}
-                  className={`p-3.5 bg-rose-50/60 dark:bg-rose-950/30 rounded-xl text-xs space-y-1 border border-rose-100 dark:border-rose-900/40 ${
-                    isUrdu ? 'text-right' : ''
-                  }`}
+                  className="p-3.5 bg-rose-50/60 dark:bg-rose-950/30 rounded-xl text-xs space-y-1 border border-rose-100 dark:border-rose-900/40"
                 >
                   <div className="font-bold text-rose-700 dark:text-rose-400">
                     Correct Answer: Option {(q.correct_answer || 'a').toUpperCase()}

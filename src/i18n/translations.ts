@@ -2,8 +2,8 @@ import { LanguageCode } from '../types';
 
 export const UI_TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
   en: {
-    app_title: 'SmartExam',
-    tagline: 'All-in-One Competitive Exam Platform',
+    app_title: 'CBT-SHI & Haj Trainer',
+    tagline: 'State Haj Inspector & Trainer CBT Portal',
     dashboard: 'Dashboard',
     exams: 'Exams',
     practice: 'Practice',
@@ -68,8 +68,8 @@ export const UI_TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     analytics: 'Analytics & Reports',
   },
   mr: {
-    app_title: 'SmartExam (स्मार्टएक्झाम)',
-    tagline: 'स्पर्धा परीक्षा तयारी प्लॅटफॉर्म',
+    app_title: 'CBT-SHI & Haj Trainer (सीबीटी-एसएचआय व हज ट्रेनर)',
+    tagline: 'राज्य हज निरीक्षक व ट्रेनर परीक्षा पोर्टल',
     dashboard: 'डॅशबोर्ड',
     exams: 'परीक्षा',
     practice: 'सराव',
@@ -130,8 +130,8 @@ export const UI_TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     analytics: 'विश्लेषण आणि अहवाल',
   },
   hi: {
-    app_title: 'SmartExam (स्मार्टएग्जाम)',
-    tagline: 'प्रतिभागी परीक्षा तैयारी मंच',
+    app_title: 'CBT-SHI & Haj Trainer (सीबीटी-एसएचआई व हज ट्रेनर)',
+    tagline: 'स्टेट हज इंस्पेक्टर व हज ट्रेनर सीबीटी पोर्टल',
     dashboard: 'डैशबोर्ड',
     exams: 'परीक्षाएं',
     practice: 'अभ्यास',
@@ -192,8 +192,8 @@ export const UI_TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     analytics: 'एनालिटिक्स और रिपोर्ट',
   },
   ur: {
-    app_title: 'SmartExam (اسمارٹ ایگزام)',
-    tagline: 'مقابلہ جاتی امتحانات کی تیاری کا پلیٹ فارم',
+    app_title: 'CBT-SHI & Haj Trainer (سی بی ٹی - ایس ایچ آئی اور حج ٹرینر)',
+    tagline: 'اسٹیٹ حج انسپکٹر و حج ٹرینر سی بی ٹی پورٹل',
     dashboard: 'ڈیش بورڈ',
     exams: 'امتحانات',
     practice: 'مشق',

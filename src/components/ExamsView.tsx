@@ -21,7 +21,7 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
   onSelectExamForTests,
   onStartPractice,
 }) => {
-  const safeExams = exams || [];
+  const safeExams = (exams || []).filter((e) => e.is_active !== false);
   const safePapers = papers || [];
   const safeSubjects = subjects || [];
 

@@ -48,7 +48,7 @@ import {
   GeneratedCBTExam,
 } from '../services/cbtEngine';
 
-export type ViewLanguage = 'bilingual' | 'en' | 'hi' | 'mr' | 'ur';
+export type ViewLanguage = 'bilingual' | 'en' | 'hi' | 'mr';
 
 export { isUrduOrArabicText, getUrduText };
 
@@ -86,39 +86,6 @@ export function getQuestionTextDisplay(q: Question, lang: ViewLanguage): { prima
         }
       }
     }
-    return { primary: q.question_text };
-  }
-
-  if (lang === 'ur') {
-    // 1. Direct Urdu translation if provided
-    if (q.translations?.ur?.question_text) return { primary: q.translations.ur.question_text };
-    
-    // 2. High-precision transliteration from Hindi translation
-    if (q.translations?.hi?.question_text) {
-      const hiUrdu = getUrduText(q.translations.hi.question_text);
-      if (hiUrdu) return { primary: hiUrdu };
-    }
-
-    // 3. From Marathi translation
-    if (q.translations?.mr?.question_text) {
-      const mrUrdu = getUrduText(q.translations.mr.question_text);
-      if (mrUrdu) return { primary: mrUrdu };
-    }
-
-    // 4. If question text has " / " delimiters
-    if (q.question_text.includes(' / ')) {
-      const parts = q.question_text.split(' / ');
-      // Search for Devanagari part first
-      for (let i = 1; i < parts.length; i++) {
-        if (/[\u0900-\u097F]/.test(parts[i])) {
-          return { primary: getUrduText(parts[i].trim()) };
-        }
-      }
-    }
-
-    // 5. Convert full question text (English or bilingual)
-    const urduConverted = getUrduText(q.question_text);
-    if (urduConverted) return { primary: urduConverted };
     return { primary: q.question_text };
   }
 
@@ -177,28 +144,6 @@ export function getOptionTextDisplay(q: Question, key: string, lang: ViewLanguag
     return { primary: rawText };
   }
 
-  if (lang === 'ur') {
-    const urTrans = q.translations?.ur?.[`option_${key}` as keyof typeof q.translations.ur];
-    if (urTrans) return { primary: urTrans as string };
-
-    const hiTrans = q.translations?.hi?.[`option_${key}` as keyof typeof q.translations.hi];
-    if (hiTrans) {
-      const hiUrdu = getUrduText(hiTrans as string);
-      if (hiUrdu) return { primary: hiUrdu };
-    }
-
-    const mrTrans = q.translations?.mr?.[`option_${key}` as keyof typeof q.translations.mr];
-    if (mrTrans) {
-      const mrUrdu = getUrduText(mrTrans as string);
-      if (mrUrdu) return { primary: mrUrdu };
-    }
-
-    // Convert rawText
-    const urduConverted = getUrduText(rawText);
-    if (urduConverted) return { primary: urduConverted };
-    return { primary: rawText };
-  }
-
   // Bilingual Mode
   if (q.translations?.en?.[`option_${key}` as keyof typeof q.translations.en] && q.translations?.hi?.[`option_${key}` as keyof typeof q.translations.hi]) {
     return {
@@ -234,22 +179,6 @@ export function getExplanationDisplay(q: Question, lang: ViewLanguage): { primar
   if (lang === 'mr') {
     return {
       primary: q.translations?.mr?.explanation || q.translations?.hi?.explanation || q.explanation || '',
-    };
-  }
-
-  if (lang === 'ur') {
-    if (q.translations?.ur?.explanation) {
-      return { primary: q.translations.ur.explanation };
-    }
-    if (q.translations?.hi?.explanation) {
-      return { primary: getUrduText(q.translations.hi.explanation) };
-    }
-    const raw = q.explanation || '';
-    if (raw) {
-      return { primary: getUrduText(raw) };
-    }
-    return {
-      primary: 'حج کمیٹی آف انڈیا اور وزارت اقلیتی امور کے رہنما خطوط ملاحظہ فرمائیں۔',
     };
   }
 
@@ -314,17 +243,17 @@ export const ExamPortalView: React.FC<ExamPortalViewProps> = ({
 
   // Interactive Practice State
   const [practiceLanguage, setPracticeLanguage] = useState<ViewLanguage>(
-    language === 'ur' ? 'ur' : language === 'hi' ? 'hi' : language === 'mr' ? 'mr' : 'bilingual'
+    language === 'hi' ? 'hi' : language === 'mr' ? 'mr' : 'bilingual'
   );
 
   // Sync practiceLanguage when global language changes
   React.useEffect(() => {
-    if (language === 'ur') {
-      setPracticeLanguage('ur');
-    } else if (language === 'hi') {
+    if (language === 'hi') {
       setPracticeLanguage('hi');
     } else if (language === 'mr') {
       setPracticeLanguage('mr');
+    } else if (language === 'en') {
+      setPracticeLanguage('en');
     }
   }, [language]);
 
@@ -889,16 +818,6 @@ export const ExamPortalView: React.FC<ExamPortalViewProps> = ({
                   >
                     मराठी
                   </button>
-                  <button
-                    onClick={() => setPracticeLanguage('ur')}
-                    className={`text-xs font-bold px-2.5 py-1.5 rounded-lg transition ${
-                      practiceLanguage === 'ur'
-                        ? 'bg-[var(--sage)] text-white shadow-xs'
-                        : 'text-[var(--bark-muted)] hover:text-[var(--bark)]'
-                    }`}
-                  >
-                    اردو
-                  </button>
                 </div>
               </div>
 
@@ -1016,14 +935,14 @@ export const ExamPortalView: React.FC<ExamPortalViewProps> = ({
                         <button
                           onClick={() =>
                             setPracticeLanguage((prev) =>
-                              prev === 'bilingual' ? 'en' : prev === 'en' ? 'hi' : prev === 'hi' ? 'ur' : prev === 'ur' ? 'mr' : 'bilingual'
+                              prev === 'bilingual' ? 'en' : prev === 'en' ? 'hi' : prev === 'hi' ? 'mr' : 'bilingual'
                             )
                           }
                           className="text-[11px] font-bold px-2.5 py-1 rounded-lg border border-[var(--mist)] bg-[var(--mist-light)] text-[var(--bark)] hover:border-[var(--sage)] transition flex items-center gap-1"
                           title="Toggle Language"
                         >
                           <Globe size={12} className="text-[var(--sage)]" />
-                          <span className="uppercase font-mono">{practiceLanguage === 'ur' ? 'اردو (UR)' : practiceLanguage}</span>
+                          <span className="uppercase font-mono">{practiceLanguage}</span>
                         </button>
 
                         <button

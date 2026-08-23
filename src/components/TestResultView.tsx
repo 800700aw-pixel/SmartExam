@@ -353,8 +353,7 @@ export const TestResultView: React.FC<TestResultViewProps> = ({
             const qMarks = isSecA ? 2 : 4;
             const qNeg = isSecA ? 0.5 : 1.0;
 
-            const qDisplay = getQuestionTextDisplay(q, language === 'ur' ? 'ur' : language === 'hi' ? 'hi' : 'bilingual');
-            const isUrdu = isUrduOrArabicText(qDisplay.primary) || language === 'ur';
+            const qDisplay = getQuestionTextDisplay(q, language === 'hi' ? 'hi' : language === 'mr' ? 'mr' : 'bilingual');
 
             return (
               <div
@@ -394,10 +393,7 @@ export const TestResultView: React.FC<TestResultViewProps> = ({
 
                 {/* Question Text */}
                 <div
-                  dir={isUrdu ? 'rtl' : 'ltr'}
-                  className={`text-sm font-semibold text-slate-900 dark:text-white leading-relaxed ${
-                    isUrdu ? 'text-right' : ''
-                  }`}
+                  className="text-sm font-semibold text-slate-900 dark:text-white leading-relaxed"
                 >
                   <MathText text={qDisplay.primary} />
                 </div>
@@ -405,12 +401,11 @@ export const TestResultView: React.FC<TestResultViewProps> = ({
                 {/* Options display */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs">
                   {['a', 'b', 'c', 'd'].map((key) => {
-                    const optDisplay = getOptionTextDisplay(q, key, language === 'ur' ? 'ur' : language === 'hi' ? 'hi' : 'bilingual');
+                    const optDisplay = getOptionTextDisplay(q, key, language === 'hi' ? 'hi' : language === 'mr' ? 'mr' : 'bilingual');
                     if (!optDisplay.primary) return null;
 
                     const isThisSelected = selected === key;
                     const isThisCorrect = correctAns === key;
-                    const isOptUrdu = isUrduOrArabicText(optDisplay.primary) || language === 'ur';
 
                     let bg = 'bg-slate-50 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300';
                     if (isThisCorrect) {
@@ -422,8 +417,7 @@ export const TestResultView: React.FC<TestResultViewProps> = ({
                     return (
                       <div
                         key={key}
-                        dir={isOptUrdu ? 'rtl' : 'ltr'}
-                        className={`p-3 rounded-xl flex items-center gap-2 ${bg} ${isOptUrdu ? 'text-right' : ''}`}
+                        className={`p-3 rounded-xl flex items-center gap-2 ${bg}`}
                       >
                         <span className="uppercase font-bold shrink-0">{key}.</span>
                         <div className="flex-1">
@@ -436,18 +430,14 @@ export const TestResultView: React.FC<TestResultViewProps> = ({
 
                 {/* Explanation */}
                 {(() => {
-                  const expDisplay = getExplanationDisplay(q, language === 'ur' ? 'ur' : language === 'hi' ? 'hi' : 'bilingual');
-                  const isExpUrdu = isUrduOrArabicText(expDisplay.primary) || language === 'ur';
+                  const expDisplay = getExplanationDisplay(q, language === 'hi' ? 'hi' : language === 'mr' ? 'mr' : 'bilingual');
                   return (
                     <div
-                      dir={isExpUrdu ? 'rtl' : 'ltr'}
-                      className={`mt-3 p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl text-xs space-y-1.5 border border-slate-200 dark:border-slate-800 ${
-                        isExpUrdu ? 'text-right' : ''
-                      }`}
+                      className="mt-3 p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl text-xs space-y-1.5 border border-slate-200 dark:border-slate-800"
                     >
                       <div className="font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                         <BookOpen size={14} className="text-indigo-600 shrink-0" />
-                        <span>{isExpUrdu ? 'سرکاری وضاحتی نوٹ و رہنمائی:' : 'Official Solution & Guidelines:'}</span>
+                        <span>Official Solution & Guidelines:</span>
                       </div>
                       <div className="text-slate-600 dark:text-slate-400 leading-relaxed">
                         <MathText text={expDisplay.primary} />

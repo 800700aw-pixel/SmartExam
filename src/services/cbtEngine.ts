@@ -57,7 +57,7 @@ export const DEFAULT_PAID_SETTINGS: PaidTestSettings = {
   priceINR: 0,
   originalPriceINR: 0,
   upiId: '8237270417@ybl',
-  upiName: 'SmartExam State Haj Inspector CBT',
+  upiName: 'CBT-SHI & Haj Trainer Portal',
   supportPhone: '+918007002188',
   supportWhatsapp: '+918007002188',
 };

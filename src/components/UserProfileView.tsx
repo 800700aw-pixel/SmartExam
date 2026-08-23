@@ -15,14 +15,14 @@ interface UserProfileViewProps {
 
 export const UserProfileView: React.FC<UserProfileViewProps> = ({
   exams = dbStore.getExams(),
-  selectedExamId = 'exam_mahatet',
+  selectedExamId = 'exam_shi',
   onSelectExamId,
   language = 'en',
   onLanguageChange,
   testAttempts = dbStore.getAttempts('user_student_1'),
   onOpenAdminLogin,
 }) => {
-  const safeExams = exams || [];
+  const safeExams = (exams || []).filter((e) => e.is_active !== false);
   const safeAttempts = testAttempts || [];
   return (
     <div className="max-w-3xl mx-auto space-y-6 pb-12">
@@ -84,7 +84,6 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
               <option value="en">English</option>
               <option value="mr">मराठी (Marathi)</option>
               <option value="hi">हिंदी (Hindi)</option>
-              <option value="ur">اردو (Urdu RTL)</option>
             </select>
           </div>
 
