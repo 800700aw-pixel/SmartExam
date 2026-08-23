@@ -355,17 +355,19 @@ export const TestRunner: React.FC<TestRunnerProps> = ({
 
           <button
             onClick={() => setShowPaletteDrawer(true)}
-            className="md:hidden p-2 bg-slate-800 rounded-xl text-slate-200"
+            className="md:hidden p-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-slate-200 border border-slate-700 flex items-center gap-1"
+            title="Question Palette"
           >
-            <Menu size={20} />
+            <Menu size={18} />
           </button>
 
           <button
             onClick={() => setShowSubmitModal(true)}
-            className="hidden sm:flex bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-2 rounded-xl items-center gap-1.5 shadow-md shadow-emerald-600/20"
+            className="flex bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl items-center gap-1.5 shadow-md shadow-emerald-600/20 shrink-0"
+            title="Submit Test"
           >
             <Send size={14} />
-            <span>Submit Test</span>
+            <span>Submit<span className="hidden sm:inline"> Test</span></span>
           </button>
         </div>
       </header>
@@ -525,29 +527,57 @@ export const TestRunner: React.FC<TestRunnerProps> = ({
               </div>
 
               {/* Bottom Action Footer inside Question Box */}
-              <div className="flex items-center justify-between gap-3 pt-2">
-                <button
-                  onClick={handleClearAnswer}
-                  className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 text-xs font-semibold hover:bg-slate-200/60 dark:hover:bg-slate-800"
-                >
-                  Clear Answer
-                </button>
+              <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2">
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={handleClearAnswer}
+                    className="px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 text-xs font-semibold hover:bg-slate-200/60 dark:hover:bg-slate-800"
+                  >
+                    Clear
+                  </button>
+
+                  <button
+                    onClick={() => setShowPaletteDrawer(true)}
+                    className="md:hidden px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold border border-slate-200 dark:border-slate-700 flex items-center gap-1.5"
+                  >
+                    <Menu size={14} />
+                    <span>Palette</span>
+                  </button>
+                </div>
 
                 <div className="flex items-center gap-2">
                   <button
                     onClick={handlePrev}
                     disabled={currentIndex === 0}
-                    className="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold text-xs disabled:opacity-40"
+                    className="px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold text-xs disabled:opacity-40"
                   >
                     Previous
                   </button>
 
+                  {currentIndex === safeQuestions.length - 1 ? (
+                    <button
+                      onClick={() => setShowSubmitModal(true)}
+                      className="px-5 py-2 sm:px-6 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md shadow-emerald-600/30 flex items-center gap-1.5 animate-pulse"
+                    >
+                      <Send size={14} />
+                      <span>Submit Test</span>
+                    </button>
+                  ) : (
+                    <button
+                      onClick={handleNext}
+                      className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-600/20"
+                    >
+                      Next Question
+                    </button>
+                  )}
+
+                  {/* Direct Mobile Submit */}
                   <button
-                    onClick={handleNext}
-                    disabled={currentIndex === safeQuestions.length - 1}
-                    className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-600/20 disabled:opacity-40"
+                    onClick={() => setShowSubmitModal(true)}
+                    className="md:hidden px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md shadow-emerald-600/25 flex items-center gap-1"
                   >
-                    Next Question
+                    <Send size={13} />
+                    <span>Submit</span>
                   </button>
                 </div>
               </div>
@@ -617,6 +647,100 @@ export const TestRunner: React.FC<TestRunnerProps> = ({
           </button>
         </aside>
       </div>
+
+      {/* Mobile Question Palette Drawer */}
+      {showPaletteDrawer && (
+        <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex flex-col justify-end md:hidden">
+          <div className="bg-white dark:bg-slate-900 rounded-t-3xl border-t border-slate-200 dark:border-slate-800 p-5 max-h-[85vh] flex flex-col shadow-2xl">
+            {/* Drawer Header */}
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800 shrink-0">
+              <div>
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                  Question Palette
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Select question or submit test
+                </p>
+              </div>
+              <button
+                onClick={() => setShowPaletteDrawer(false)}
+                className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 bg-slate-100 dark:bg-slate-800"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            {/* Legend */}
+            <div className="grid grid-cols-2 gap-2 text-[11px] font-medium text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-xl my-3 shrink-0">
+              <div className="flex items-center gap-1.5">
+                <span className="w-3 h-3 rounded bg-blue-600" />
+                <span>Answered ({answeredCount})</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <span className="w-3 h-3 rounded bg-rose-600" />
+                <span>Not Ans ({notAnsweredCount})</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <span className="w-3 h-3 rounded bg-amber-400" />
+                <span>Marked ({markedCount})</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <span className="w-3 h-3 rounded bg-slate-300 dark:bg-slate-700" />
+                <span>Not Visited ({notVisitedCount})</span>
+              </div>
+            </div>
+
+            {/* Question Grid */}
+            <div className="grid grid-cols-5 gap-2 overflow-y-auto p-1 flex-1 my-1">
+              {safeQuestions.map((q, idx) => {
+                const state = getQuestionPaletteState(q.id);
+                const isCurrent = idx === currentIndex;
+
+                let colorClasses = 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+                if (state === 'answered') colorClasses = 'bg-blue-600 text-white font-bold';
+                else if (state === 'not_answered') colorClasses = 'bg-rose-600 text-white font-bold';
+                else if (state === 'marked') colorClasses = 'bg-amber-400 text-slate-950 font-bold';
+                else if (state === 'answered_marked') colorClasses = 'bg-emerald-600 text-white font-bold';
+
+                return (
+                  <button
+                    key={q.id}
+                    onClick={() => {
+                      setCurrentIndex(idx);
+                      setShowPaletteDrawer(false);
+                    }}
+                    className={`h-11 rounded-xl text-xs flex items-center justify-center transition ${colorClasses} ${
+                      isCurrent ? 'ring-2 ring-indigo-500 ring-offset-2 font-extrabold scale-105' : ''
+                    }`}
+                  >
+                    {idx + 1}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Bottom Actions in Drawer */}
+            <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2 shrink-0">
+              <button
+                onClick={() => setShowPaletteDrawer(false)}
+                className="flex-1 py-3 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs"
+              >
+                Close
+              </button>
+              <button
+                onClick={() => {
+                  setShowPaletteDrawer(false);
+                  setShowSubmitModal(true);
+                }}
+                className="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md shadow-emerald-600/20 flex items-center justify-center gap-1.5"
+              >
+                <Send size={14} />
+                <span>Submit Entire Test</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Confirmation Submit Modal */}
       {showSubmitModal && (

@@ -410,6 +410,7 @@ export const TestResultView: React.FC<TestResultViewProps> = ({
 
                     const isThisSelected = selected === key;
                     const isThisCorrect = correctAns === key;
+                    const isOptUrdu = isUrduOrArabicText(optDisplay.primary) || language === 'ur';
 
                     let bg = 'bg-slate-50 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300';
                     if (isThisCorrect) {
@@ -419,7 +420,11 @@ export const TestResultView: React.FC<TestResultViewProps> = ({
                     }
 
                     return (
-                      <div key={key} className={`p-3 rounded-xl flex items-center gap-2 ${bg}`}>
+                      <div
+                        key={key}
+                        dir={isOptUrdu ? 'rtl' : 'ltr'}
+                        className={`p-3 rounded-xl flex items-center gap-2 ${bg} ${isOptUrdu ? 'text-right' : ''}`}
+                      >
                         <span className="uppercase font-bold shrink-0">{key}.</span>
                         <div className="flex-1">
                           <MathText text={optDisplay.primary} />
@@ -430,15 +435,26 @@ export const TestResultView: React.FC<TestResultViewProps> = ({
                 </div>
 
                 {/* Explanation */}
-                <div className="mt-3 p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl text-xs space-y-1.5 border border-slate-200 dark:border-slate-800">
-                  <div className="font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                    <BookOpen size={14} className="text-indigo-600" />
-                    <span>Official Solution & Guidelines:</span>
-                  </div>
-                  <div className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                    <MathText text={getExplanationDisplay(q, language === 'ur' ? 'ur' : language === 'hi' ? 'hi' : 'bilingual').primary} />
-                  </div>
-                </div>
+                {(() => {
+                  const expDisplay = getExplanationDisplay(q, language === 'ur' ? 'ur' : language === 'hi' ? 'hi' : 'bilingual');
+                  const isExpUrdu = isUrduOrArabicText(expDisplay.primary) || language === 'ur';
+                  return (
+                    <div
+                      dir={isExpUrdu ? 'rtl' : 'ltr'}
+                      className={`mt-3 p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl text-xs space-y-1.5 border border-slate-200 dark:border-slate-800 ${
+                        isExpUrdu ? 'text-right' : ''
+                      }`}
+                    >
+                      <div className="font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                        <BookOpen size={14} className="text-indigo-600 shrink-0" />
+                        <span>{isExpUrdu ? 'سرکاری وضاحتی نوٹ و رہنمائی:' : 'Official Solution & Guidelines:'}</span>
+                      </div>
+                      <div className="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        <MathText text={expDisplay.primary} />
+                      </div>
+                    </div>
+                  );
+                })()}
               </div>
             );
           })}

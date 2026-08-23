@@ -90,8 +90,33 @@ export function getQuestionTextDisplay(q: Question, lang: ViewLanguage): { prima
   }
 
   if (lang === 'ur') {
+    // 1. Direct Urdu translation if provided
     if (q.translations?.ur?.question_text) return { primary: q.translations.ur.question_text };
-    // Extract or convert to authentic Urdu
+    
+    // 2. High-precision transliteration from Hindi translation
+    if (q.translations?.hi?.question_text) {
+      const hiUrdu = getUrduText(q.translations.hi.question_text);
+      if (hiUrdu) return { primary: hiUrdu };
+    }
+
+    // 3. From Marathi translation
+    if (q.translations?.mr?.question_text) {
+      const mrUrdu = getUrduText(q.translations.mr.question_text);
+      if (mrUrdu) return { primary: mrUrdu };
+    }
+
+    // 4. If question text has " / " delimiters
+    if (q.question_text.includes(' / ')) {
+      const parts = q.question_text.split(' / ');
+      // Search for Devanagari part first
+      for (let i = 1; i < parts.length; i++) {
+        if (/[\u0900-\u097F]/.test(parts[i])) {
+          return { primary: getUrduText(parts[i].trim()) };
+        }
+      }
+    }
+
+    // 5. Convert full question text (English or bilingual)
     const urduConverted = getUrduText(q.question_text);
     if (urduConverted) return { primary: urduConverted };
     return { primary: q.question_text };
@@ -154,8 +179,21 @@ export function getOptionTextDisplay(q: Question, key: string, lang: ViewLanguag
 
   if (lang === 'ur') {
     const urTrans = q.translations?.ur?.[`option_${key}` as keyof typeof q.translations.ur];
-    if (urTrans) return { primary: urTrans };
-    // Convert to authentic Urdu
+    if (urTrans) return { primary: urTrans as string };
+
+    const hiTrans = q.translations?.hi?.[`option_${key}` as keyof typeof q.translations.hi];
+    if (hiTrans) {
+      const hiUrdu = getUrduText(hiTrans as string);
+      if (hiUrdu) return { primary: hiUrdu };
+    }
+
+    const mrTrans = q.translations?.mr?.[`option_${key}` as keyof typeof q.translations.mr];
+    if (mrTrans) {
+      const mrUrdu = getUrduText(mrTrans as string);
+      if (mrUrdu) return { primary: mrUrdu };
+    }
+
+    // Convert rawText
     const urduConverted = getUrduText(rawText);
     if (urduConverted) return { primary: urduConverted };
     return { primary: rawText };
@@ -203,7 +241,10 @@ export function getExplanationDisplay(q: Question, lang: ViewLanguage): { primar
     if (q.translations?.ur?.explanation) {
       return { primary: q.translations.ur.explanation };
     }
-    const raw = q.explanation || q.translations?.hi?.explanation || '';
+    if (q.translations?.hi?.explanation) {
+      return { primary: getUrduText(q.translations.hi.explanation) };
+    }
+    const raw = q.explanation || '';
     if (raw) {
       return { primary: getUrduText(raw) };
     }
@@ -220,7 +261,9 @@ export function getExplanationDisplay(q: Question, lang: ViewLanguage): { primar
     };
   }
 
-  return { primary: q.explanation || 'Refer to official HCoI and MoMA guidelines.' };
+  return {
+    primary: q.explanation || q.translations?.en?.explanation || 'Refer to official HCoI and MoMA guidelines.',
+  };
 }
 
 interface ExamPortalViewProps {

@@ -3,6 +3,7 @@ import { XCircle, Play, Trash2 } from 'lucide-react';
 import { WrongQuestionItem, Question, LanguageCode } from '../types';
 import { MathText } from './MathText';
 import { dbStore } from '../services/dbStore';
+import { getQuestionTextDisplay, getExplanationDisplay, isUrduOrArabicText } from './ExamPortalView';
 
 interface WrongQuestionsViewProps {
   wrongItems?: WrongQuestionItem[];
@@ -63,40 +64,54 @@ export const WrongQuestionsView: React.FC<WrongQuestionsViewProps> = ({
         </div>
       ) : (
         <div className="space-y-4">
-          {wrongQuestions.map((q, idx) => (
-            <div
-              key={q.id}
-              className="bg-white dark:bg-slate-900 rounded-3xl border border-rose-200 dark:border-rose-900/40 p-6 space-y-4 shadow-sm"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-rose-600 uppercase">
-                  Incorrect Question #{idx + 1}
-                </span>
-                <button
-                  onClick={() => onRemoveWrong(q.id)}
-                  className="p-2 text-slate-400 hover:text-slate-600 rounded-xl transition"
-                  title="Remove from mistakes log"
-                >
-                  <Trash2 size={16} />
-                </button>
-              </div>
+          {wrongQuestions.map((q, idx) => {
+            const qDisplay = getQuestionTextDisplay(q, language === 'ur' ? 'ur' : language === 'hi' ? 'hi' : 'bilingual');
+            const explDisplay = getExplanationDisplay(q, language === 'ur' ? 'ur' : language === 'hi' ? 'hi' : 'bilingual');
+            const isUrdu = isUrduOrArabicText(qDisplay.primary) || language === 'ur';
 
-              <div className="text-sm font-semibold text-slate-900 dark:text-white">
-                <MathText
-                  text={q.translations?.[language]?.question_text || q.question_text}
-                />
-              </div>
-
-              <div className="p-3.5 bg-rose-50/60 dark:bg-rose-950/30 rounded-xl text-xs space-y-1 border border-rose-100 dark:border-rose-900/40">
-                <div className="font-bold text-rose-700 dark:text-rose-400">
-                  Correct Answer: Option {(q.correct_answer || 'a').toUpperCase()}
+            return (
+              <div
+                key={q.id}
+                className="bg-white dark:bg-slate-900 rounded-3xl border border-rose-200 dark:border-rose-900/40 p-6 space-y-4 shadow-sm"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-rose-600 uppercase">
+                    Incorrect Question #{idx + 1}
+                  </span>
+                  <button
+                    onClick={() => onRemoveWrong && onRemoveWrong(q.id)}
+                    className="p-2 text-slate-400 hover:text-slate-600 rounded-xl transition"
+                    title="Remove from mistakes log"
+                  >
+                    <Trash2 size={16} />
+                  </button>
                 </div>
-                <p className="text-slate-700 dark:text-slate-300 mt-1">
-                  {q.explanation}
-                </p>
+
+                <div
+                  dir={isUrdu ? 'rtl' : 'ltr'}
+                  className={`text-sm font-semibold text-slate-900 dark:text-white leading-relaxed ${
+                    isUrdu ? 'text-right' : ''
+                  }`}
+                >
+                  <MathText text={qDisplay.primary} />
+                </div>
+
+                <div
+                  dir={isUrdu ? 'rtl' : 'ltr'}
+                  className={`p-3.5 bg-rose-50/60 dark:bg-rose-950/30 rounded-xl text-xs space-y-1 border border-rose-100 dark:border-rose-900/40 ${
+                    isUrdu ? 'text-right' : ''
+                  }`}
+                >
+                  <div className="font-bold text-rose-700 dark:text-rose-400">
+                    Correct Answer: Option {(q.correct_answer || 'a').toUpperCase()}
+                  </div>
+                  <p className="text-slate-700 dark:text-slate-300 mt-1">
+                    {explDisplay.primary}
+                  </p>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>
