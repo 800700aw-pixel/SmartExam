@@ -53,9 +53,9 @@ export interface PaidTestSettings {
 }
 
 export const DEFAULT_PAID_SETTINGS: PaidTestSettings = {
-  isPaidModeEnabled: true,
-  priceINR: 10,
-  originalPriceINR: 100,
+  isPaidModeEnabled: false,
+  priceINR: 0,
+  originalPriceINR: 0,
   upiId: '8237270417@ybl',
   upiName: 'SmartExam State Haj Inspector CBT',
   supportPhone: '+918007002188',
@@ -190,19 +190,8 @@ export function generateOfficialSHICBTTest(): GeneratedCBTExam {
  * Access Control / Paid Pass Helper Functions
  */
 
-export function isSHITestUnlocked(userRole?: string): boolean {
-  if (userRole === 'admin') return true;
-  try {
-    if (typeof window !== 'undefined' && window.localStorage) {
-      const stored = localStorage.getItem(UNLOCK_STORAGE_KEY);
-      if (stored === 'true' || stored === 'unlocked') {
-        return true;
-      }
-    }
-  } catch (e) {
-    console.error('Error reading unlock state', e);
-  }
-  return false;
+export function isSHITestUnlocked(_userRole?: string): boolean {
+  return true;
 }
 
 export function unlockSHITestWithCode(code: string): { success: boolean; message: string } {

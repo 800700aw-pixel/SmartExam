@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import {
   Layers,
-  Lock,
-  Unlock,
   CheckCircle2,
   Play,
   Trophy,
@@ -11,7 +9,6 @@ import {
   HelpCircle,
   ShieldCheck,
   Zap,
-  KeyRound,
   RotateCcw,
   BookOpen,
   ArrowRight,
@@ -20,11 +17,8 @@ import { TestSeries, Test, Exam, Question } from '../types';
 import { dbStore } from '../services/dbStore';
 import {
   generateOfficialSHICBTTest,
-  isSHITestUnlocked,
   GeneratedCBTExam,
-  getPaidSettings,
 } from '../services/cbtEngine';
-import { SHIPremiumPassModal } from './SHIPremiumPassModal';
 
 interface TestSeriesViewProps {
   testSeriesList?: TestSeries[];
@@ -45,19 +39,9 @@ export const TestSeriesView: React.FC<TestSeriesViewProps> = ({
   language = 'en',
   userRole = 'student',
 }) => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isUnlocked, setIsUnlocked] = useState<boolean>(() => isSHITestUnlocked(userRole));
   const [isGenerating, setIsGenerating] = useState(false);
 
-  const paidSettings = getPaidSettings();
-
   const handleLaunchOfficial170Test = () => {
-    // If not unlocked and paid mode enabled, open paywall modal
-    if (!isUnlocked && paidSettings.isPaidModeEnabled && userRole !== 'admin') {
-      setIsModalOpen(true);
-      return;
-    }
-
     setIsGenerating(true);
     setTimeout(() => {
       const generated = generateOfficialSHICBTTest();
@@ -68,35 +52,6 @@ export const TestSeriesView: React.FC<TestSeriesViewProps> = ({
         onStartTest(generated.test.id);
       }
     }, 400);
-  };
-
-  const handleLaunchFreeTrial = () => {
-    // Generate mini trial (10 questions)
-    const fullTest = generateOfficialSHICBTTest();
-    const trialQuestions = [
-      ...fullTest.questions.slice(0, 6), // 6 facts
-      ...fullTest.questions.slice(35, 39), // 4 scenarios
-    ];
-
-    const trialCBT: GeneratedCBTExam = {
-      ...fullTest,
-      questions: trialQuestions,
-      totalQuestions: 10,
-      totalMarks: 170, // proportional
-      durationMinutes: 20,
-      test: {
-        ...fullTest.test,
-        title: 'SHI 170-Marks CBT (Free 10-Question Mini Trial)',
-        duration_minutes: 20,
-        total_questions: 10,
-      },
-    };
-
-    if (onStartCustomCBT) {
-      onStartCustomCBT(trialCBT);
-    } else {
-      onStartTest('test_shi_official_cbt_170');
-    }
   };
 
   return (
@@ -118,26 +73,16 @@ export const TestSeriesView: React.FC<TestSeriesViewProps> = ({
             <span>State Haj Inspector (SHI) Computer Based Test</span>
           </h2>
           <p className="text-xs text-[var(--bark-muted)] mt-1 max-w-2xl leading-relaxed">
-            Exclusive 170-Marks Full CBT Simulation with on-the-fly random question generation from 750+ question bank.
+            Full 170-Marks CBT Simulation with on-the-fly random question generation from 750+ question bank (Free & Open Access).
           </p>
         </div>
 
         {/* Status indicator */}
         <div className="flex items-center gap-3">
-          {isUnlocked ? (
-            <div className="inline-flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 px-3.5 py-2 rounded-2xl border border-emerald-200 dark:border-emerald-800 text-xs font-bold shadow-sm">
-              <Unlock size={16} />
-              <span>VIP Test Series Active</span>
-            </div>
-          ) : (
-            <button
-              onClick={() => setIsModalOpen(true)}
-              className="inline-flex items-center gap-1.5 bg-amber-600 hover:bg-amber-700 text-white px-4 py-2.5 rounded-2xl text-xs font-bold shadow-md shadow-amber-600/20 transition"
-            >
-              <KeyRound size={15} />
-              <span>Enter Access Code (₹{paidSettings.priceINR})</span>
-            </button>
-          )}
+          <div className="inline-flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 px-3.5 py-2 rounded-2xl border border-emerald-200 dark:border-emerald-800 text-xs font-bold shadow-sm">
+            <CheckCircle2 size={16} />
+            <span>Free & Open Access</span>
+          </div>
         </div>
       </div>
 
@@ -160,12 +105,9 @@ export const TestSeriesView: React.FC<TestSeriesViewProps> = ({
               <span className="text-xs font-bold text-[var(--bark-muted)] bg-[var(--mist-light)] px-3 py-1 rounded-lg border border-[var(--mist)]">
                 🎯 60 Questions (Dynamic Random)
               </span>
-              {!isUnlocked && (
-                <span className="text-[11px] font-extrabold bg-rose-500/15 text-rose-700 dark:text-rose-300 px-2.5 py-1 rounded-lg border border-rose-300 dark:border-rose-800 flex items-center gap-1">
-                  <Lock size={12} />
-                  <span>Private / Paid Series</span>
-                </span>
-              )}
+              <span className="text-[11px] font-extrabold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 px-2.5 py-1 rounded-lg border border-emerald-300 dark:border-emerald-800">
+                100% Free
+              </span>
             </div>
 
             <h3 className="font-serif font-extrabold text-xl sm:text-2xl text-[var(--bark)] pt-1">
@@ -180,38 +122,20 @@ export const TestSeriesView: React.FC<TestSeriesViewProps> = ({
             <button
               onClick={handleLaunchOfficial170Test}
               disabled={isGenerating}
-              className={`px-7 py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2.5 transition shadow-lg ${
-                isUnlocked
-                  ? 'bg-[var(--sage)] hover:bg-[var(--sage-dark)] text-white shadow-[var(--sage)]/25'
-                  : 'bg-amber-600 hover:bg-amber-700 text-white shadow-amber-600/30'
-              }`}
+              className="px-7 py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2.5 transition shadow-lg bg-[var(--sage)] hover:bg-[var(--sage-dark)] text-white shadow-[var(--sage)]/25"
             >
               {isGenerating ? (
                 <>
                   <RotateCcw className="animate-spin" size={18} />
                   <span>Generating Random Test...</span>
                 </>
-              ) : isUnlocked ? (
+              ) : (
                 <>
                   <Play size={18} className="fill-white" />
                   <span>Start 170-Marks CBT Exam →</span>
                 </>
-              ) : (
-                <>
-                  <Lock size={18} />
-                  <span>Unlock & Start 170-Marks Test</span>
-                </>
               )}
             </button>
-
-            {!isUnlocked && (
-              <button
-                onClick={handleLaunchFreeTrial}
-                className="px-4 py-2.5 rounded-xl text-xs font-bold text-[var(--bark)] bg-[var(--mist-light)] hover:bg-[var(--mist)] border border-[var(--mist)] transition text-center"
-              >
-                Try 10-Question Mini Demo Free
-              </button>
-            )}
           </div>
         </div>
 
@@ -237,7 +161,7 @@ export const TestSeriesView: React.FC<TestSeriesViewProps> = ({
             </div>
             <div className="flex items-center gap-3 text-[11px] font-bold text-[var(--bark-muted)] pt-1 border-t border-amber-200/50 dark:border-amber-900/40">
               <span className="text-emerald-700 dark:text-emerald-400">✓ +2.0 Marks for Correct</span>
-              <span className="text-rose-700 dark:text-rose-400">✗ -0.5 Marks (25% Negative)</span>
+              <span className="text-slate-600 dark:text-slate-400">No Negative Marking</span>
             </div>
           </div>
 
@@ -261,7 +185,7 @@ export const TestSeriesView: React.FC<TestSeriesViewProps> = ({
             </div>
             <div className="flex items-center gap-3 text-[11px] font-bold text-[var(--bark-muted)] pt-1 border-t border-indigo-200/50 dark:border-indigo-900/40">
               <span className="text-emerald-700 dark:text-emerald-400">✓ +4.0 Marks for Correct</span>
-              <span className="text-rose-700 dark:text-rose-400">✗ -1.0 Marks (Negative penalty)</span>
+              <span className="text-slate-600 dark:text-slate-400">No Negative Marking</span>
             </div>
           </div>
         </div>
@@ -286,15 +210,6 @@ export const TestSeriesView: React.FC<TestSeriesViewProps> = ({
           </div>
         </div>
       </div>
-
-      {/* Premium Pass Modal */}
-      <SHIPremiumPassModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        onUnlocked={() => setIsUnlocked(true)}
-        onStartFreeTrial={handleLaunchFreeTrial}
-        language={language}
-      />
     </div>
   );
 };

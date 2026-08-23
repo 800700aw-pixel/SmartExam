@@ -45,11 +45,8 @@ import { apiClient } from '../services/apiClient';
 import { getUrduText, isUrduOrArabicText, isDevanagariText } from '../utils/urduConverter';
 import {
   generateOfficialSHICBTTest,
-  isSHITestUnlocked,
   GeneratedCBTExam,
-  getPaidSettings,
 } from '../services/cbtEngine';
-import { SHIPremiumPassModal } from './SHIPremiumPassModal';
 
 export type ViewLanguage = 'bilingual' | 'en' | 'hi' | 'mr' | 'ur';
 
@@ -249,18 +246,9 @@ export const ExamPortalView: React.FC<ExamPortalViewProps> = ({
     'materials' | 'interactive_practice' | 'mock_tests' | 'syllabus' | 'performance'
   >('materials');
 
-  const [isSHIModalOpen, setIsSHIModalOpen] = useState(false);
-  const [isSHIUnlocked, setIsSHIUnlocked] = useState<boolean>(() => isSHITestUnlocked(userRole));
   const [isGeneratingCBT, setIsGeneratingCBT] = useState(false);
 
-  const paidSettings = getPaidSettings();
-
   const handleLaunchOfficial170Test = () => {
-    if (!isSHIUnlocked && paidSettings.isPaidModeEnabled && userRole !== 'admin') {
-      setIsSHIModalOpen(true);
-      return;
-    }
-
     setIsGeneratingCBT(true);
     setTimeout(() => {
       const generated = generateOfficialSHICBTTest();
@@ -271,34 +259,6 @@ export const ExamPortalView: React.FC<ExamPortalViewProps> = ({
         onStartTest(generated.test.id);
       }
     }, 400);
-  };
-
-  const handleLaunchFreeTrial = () => {
-    const fullTest = generateOfficialSHICBTTest();
-    const trialQuestions = [
-      ...fullTest.questions.slice(0, 6),
-      ...fullTest.questions.slice(35, 39),
-    ];
-
-    const trialCBT: GeneratedCBTExam = {
-      ...fullTest,
-      questions: trialQuestions,
-      totalQuestions: 10,
-      totalMarks: 170,
-      durationMinutes: 20,
-      test: {
-        ...fullTest.test,
-        title: 'SHI 170-Marks CBT (Free 10-Question Mini Trial)',
-        duration_minutes: 20,
-        total_questions: 10,
-      },
-    };
-
-    if (onStartCustomCBT) {
-      onStartCustomCBT(trialCBT);
-    } else {
-      onStartTest('test_shi_official_cbt_170');
-    }
   };
 
   // Exam entity
@@ -1312,18 +1272,9 @@ export const ExamPortalView: React.FC<ExamPortalViewProps> = ({
             </div>
 
             <div className="flex items-center gap-2">
-              {isSHIUnlocked ? (
-                <span className="inline-flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 px-3.5 py-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800 text-xs font-bold">
-                  ✓ Unlocked (VIP Pass Active)
-                </span>
-              ) : (
-                <button
-                  onClick={() => setIsSHIModalOpen(true)}
-                  className="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs px-3.5 py-1.5 rounded-xl transition shadow-xs"
-                >
-                  Enter Access Key (₹{paidSettings.priceINR})
-                </button>
-              )}
+              <span className="inline-flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 px-3.5 py-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800 text-xs font-bold">
+                ✓ Free & Open Access
+              </span>
             </div>
           </div>
 
@@ -1338,11 +1289,9 @@ export const ExamPortalView: React.FC<ExamPortalViewProps> = ({
                   <span className="text-xs font-bold text-[var(--bark-muted)] bg-[var(--mist-light)] px-2.5 py-0.5 rounded border border-[var(--mist)]">
                     120 Mins • 60 Questions (Dynamic Random)
                   </span>
-                  {!isSHIUnlocked && (
-                    <span className="text-[10px] font-extrabold bg-rose-500/15 text-rose-700 dark:text-rose-300 px-2 py-0.5 rounded border border-rose-300 dark:border-rose-800">
-                      Private & Paid Series
-                    </span>
-                  )}
+                  <span className="text-[10px] font-extrabold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded border border-emerald-300 dark:border-emerald-800">
+                    100% Free
+                  </span>
                 </div>
                 <h3 className="font-serif font-extrabold text-lg sm:text-xl text-[var(--bark)]">
                   HCoI State Haj Inspector (SHI) Selection CBT (170 Marks)
@@ -1356,29 +1305,14 @@ export const ExamPortalView: React.FC<ExamPortalViewProps> = ({
                 <button
                   onClick={handleLaunchOfficial170Test}
                   disabled={isGeneratingCBT}
-                  className={`px-6 py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition shadow-md ${
-                    isSHIUnlocked
-                      ? 'bg-[var(--sage)] hover:bg-[var(--sage-dark)] text-white shadow-[var(--sage)]/25'
-                      : 'bg-amber-600 hover:bg-amber-700 text-white shadow-amber-600/30'
-                  }`}
+                  className="px-6 py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition shadow-md bg-[var(--sage)] hover:bg-[var(--sage-dark)] text-white shadow-[var(--sage)]/25"
                 >
                   {isGeneratingCBT ? (
                     <span>Generating Random 60 Qs...</span>
-                  ) : isSHIUnlocked ? (
-                    <span>Start 170-Marks CBT Exam →</span>
                   ) : (
-                    <span>Unlock & Start 170-Marks Test</span>
+                    <span>Start 170-Marks CBT Exam →</span>
                   )}
                 </button>
-
-                {!isSHIUnlocked && (
-                  <button
-                    onClick={handleLaunchFreeTrial}
-                    className="px-4 py-2.5 rounded-xl text-xs font-bold text-[var(--bark)] bg-[var(--mist-light)] hover:bg-[var(--mist)] border border-[var(--mist)] transition"
-                  >
-                    10-Q Demo Free
-                  </button>
-                )}
               </div>
             </div>
 
@@ -1437,14 +1371,6 @@ export const ExamPortalView: React.FC<ExamPortalViewProps> = ({
               </div>
             ))}
           </div>
-
-          <SHIPremiumPassModal
-            isOpen={isSHIModalOpen}
-            onClose={() => setIsSHIModalOpen(false)}
-            onUnlocked={() => setIsSHIUnlocked(true)}
-            onStartFreeTrial={handleLaunchFreeTrial}
-            language={language}
-          />
         </div>
       )}
 
