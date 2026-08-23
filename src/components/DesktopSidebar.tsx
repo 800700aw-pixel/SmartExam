@@ -139,7 +139,7 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
       </nav>
 
       {/* Bottom Staff / Admin Action Area */}
-      <div className="pt-4 mt-4 border-t border-slate-200 dark:border-slate-800">
+      <div className="pt-3 mt-auto border-t border-slate-200 dark:border-slate-800 space-y-2">
         {role === 'admin' ? (
           <button
             onClick={onLogoutAdmin}
@@ -156,6 +156,18 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
             <span>🔒 Staff Login</span>
           </button>
         )}
+
+        <div className="px-2 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 text-center">
+          <div className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">
+            Created by : <span className="font-bold text-slate-800 dark:text-slate-200">Abdul Wajid</span>
+          </div>
+          <a
+            href="tel:9271537433"
+            className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline font-mono inline-block mt-0.5"
+          >
+            📞 9271537433
+          </a>
+        </div>
       </div>
     </aside>
   );

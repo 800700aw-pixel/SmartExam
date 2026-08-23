@@ -657,6 +657,31 @@ export default function App() {
         </main>
       </div>
 
+      {/* Global Footer */}
+      <footer className="border-t border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm py-4 px-6 mt-auto">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+          <div className="flex items-center gap-2">
+            <span className="font-semibold text-slate-700 dark:text-slate-300">
+              CBT-SHI & Haj Trainer Examination Portal
+            </span>
+            <span>•</span>
+            <span>All Rights Reserved</span>
+          </div>
+
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 font-semibold shadow-xs">
+            <span className="text-slate-600 dark:text-slate-400 font-normal">Created by :</span>
+            <span className="font-bold text-slate-900 dark:text-white">Abdul Wajid</span>
+            <span className="text-emerald-400 dark:text-emerald-600">•</span>
+            <a
+              href="tel:9271537433"
+              className="font-mono font-bold text-emerald-700 dark:text-emerald-400 hover:underline flex items-center gap-1"
+            >
+              <span>📞</span> 9271537433
+            </a>
+          </div>
+        </div>
+      </footer>
+
       <MobileBottomNav
         currentTab={currentTab}
         onSelectTab={handleSelectTab}

@@ -71,9 +71,19 @@ export const Header: React.FC<HeaderProps> = ({
               <h1 className="font-bold text-lg text-slate-900 dark:text-white leading-none tracking-tight">
                 CBT-SHI <span className="text-indigo-600 dark:text-indigo-400">&amp; Haj Trainer</span>
               </h1>
-              <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-widest block mt-0.5">
-                {getTranslation(language, 'tagline')}
-              </span>
+              <div className="flex items-center gap-2 mt-0.5">
+                <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+                  {getTranslation(language, 'tagline')}
+                </span>
+                <span className="text-slate-300 dark:text-slate-600 hidden sm:inline">•</span>
+                <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+                  <span>Created by:</span>
+                  <strong className="text-slate-900 dark:text-slate-200 font-bold">Abdul Wajid</strong>
+                  <a href="tel:9271537433" className="hover:underline font-mono text-[10px] bg-emerald-100 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded text-emerald-800 dark:text-emerald-300">
+                    9271537433
+                  </a>
+                </span>
+              </div>
             </div>
           </div>
         </div>
