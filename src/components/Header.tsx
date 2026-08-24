@@ -11,6 +11,8 @@ import {
   Menu,
   X,
   BookOpen,
+  Download,
+  Smartphone,
 } from 'lucide-react';
 import { LanguageCode, UserRole } from '../types';
 import { getTranslation, isRTL } from '../i18n/translations';
@@ -26,6 +28,7 @@ interface HeaderProps {
   onSearch: (query: string) => void;
   onMobileMenuToggle: () => void;
   isMobileMenuOpen: boolean;
+  onOpenInstallModal?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -39,6 +42,7 @@ export const Header: React.FC<HeaderProps> = ({
   onSearch,
   onMobileMenuToggle,
   isMobileMenuOpen,
+  onOpenInstallModal,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -122,6 +126,19 @@ export const Header: React.FC<HeaderProps> = ({
               </>
             )}
           </div>
+
+          {/* Install App Button */}
+          {onOpenInstallModal && (
+            <button
+              onClick={onOpenInstallModal}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-bold shadow-sm shadow-emerald-600/20 hover:shadow-md transition active:scale-95 cursor-pointer"
+              title="Install App for Offline CBT Practice"
+            >
+              <Download size={14} className="stroke-[2.5]" />
+              <span className="hidden sm:inline">Install App</span>
+              <span className="sm:hidden text-[10px]">App</span>
+            </button>
+          )}
 
           {/* Language Selector */}
           <div className="relative group">

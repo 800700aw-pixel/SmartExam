@@ -22,6 +22,7 @@ import { ExamPortalView } from './components/ExamPortalView';
 import { AdminPaidKeysManager } from './components/AdminPaidKeysManager';
 import { AdminLoginModal } from './components/AdminLoginModal';
 import { AdminSecuritySettings } from './components/AdminSecuritySettings';
+import { AppInstallModal } from './components/AppInstallModal';
 import { AdminAuthService } from './services/adminAuth';
 import { GeneratedCBTExam } from './services/cbtEngine';
 
@@ -58,6 +59,8 @@ export default function App() {
   const [isOnline, setIsOnline] = useState<boolean>(true);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
+  const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
+  const [isInstallModalOpen, setIsInstallModalOpen] = useState<boolean>(false);
 
   // Active Test / Practice Session State
   const [activePracticeConfig, setActivePracticeConfig] = useState<{
@@ -124,6 +127,28 @@ export default function App() {
     return () => {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
+
+  // PWA App Installation prompt capture
+  useEffect(() => {
+    const handleBeforeInstallPrompt = (e: Event) => {
+      e.preventDefault();
+      setDeferredPrompt(e);
+    };
+
+    const handleAppInstalled = () => {
+      setDeferredPrompt(null);
+      setIsInstallModalOpen(false);
+      console.log('CBT-SHI App was successfully installed');
+    };
+
+    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    window.addEventListener('appinstalled', handleAppInstalled);
+
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+      window.removeEventListener('appinstalled', handleAppInstalled);
     };
   }, []);
 
@@ -253,6 +278,7 @@ export default function App() {
         onSearch={setSearchQuery}
         onMobileMenuToggle={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         isMobileMenuOpen={isMobileMenuOpen}
+        onOpenInstallModal={() => setIsInstallModalOpen(true)}
       />
 
       <div className="flex-1 max-w-7xl w-full mx-auto flex">
@@ -264,6 +290,7 @@ export default function App() {
           role={role}
           onOpenAdminLogin={() => setIsAdminAuthModalOpen(true)}
           onLogoutAdmin={handleAdminLogout}
+          onOpenInstallModal={() => setIsInstallModalOpen(true)}
         />
 
         {/* Mobile Drawer Navigation if Open */}
@@ -278,6 +305,10 @@ export default function App() {
                 role={role}
                 onOpenAdminLogin={() => setIsAdminAuthModalOpen(true)}
                 onLogoutAdmin={handleAdminLogout}
+                onOpenInstallModal={() => {
+                  setIsMobileMenuOpen(false);
+                  setIsInstallModalOpen(true);
+                }}
               />
             </div>
           </div>
@@ -300,6 +331,7 @@ export default function App() {
                   onSelectTab={setCurrentTab}
                   onStartPractice={handleStartPractice}
                   onStartTest={handleStartTest}
+                  onOpenInstallModal={() => setIsInstallModalOpen(true)}
                 />
               )}
 
@@ -695,6 +727,18 @@ export default function App() {
         onClose={() => setIsAdminAuthModalOpen(false)}
         onSuccess={handleAdminLoginSuccess}
         language={language}
+      />
+
+      {/* Official PWA / Offline App Install Modal */}
+      <AppInstallModal
+        isOpen={isInstallModalOpen}
+        onClose={() => setIsInstallModalOpen(false)}
+        deferredPrompt={deferredPrompt}
+        language={language}
+        onInstallSuccess={() => {
+          setDeferredPrompt(null);
+          setIsInstallModalOpen(false);
+        }}
       />
     </div>
   );

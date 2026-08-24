@@ -1,0 +1,52 @@
+{
+  "name": "CBT-SHI & Haj Trainer Examination Portal",
+  "short_name": "CBT-SHI",
+  "description": "State Haj Inspector (SHI) & Haj Trainer CBT Examination, 793+ Scenario Question Bank & 170-Marks Official Mock Test Portal",
+  "start_url": "/",
+  "id": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#064e3b",
+  "theme_color": "#047857",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": ["education", "books", "test preparation"],
+  "shortcuts": [
+    {
+      "name": "Practice Questions",
+      "short_name": "Practice",
+      "description": "Practice 793+ CBT-SHI Questions with Instant Solutions",
+      "url": "/?tab=practice"
+    },
+    {
+      "name": "170-Marks CBT Mock",
+      "short_name": "Mock Test",
+      "description": "Official 120-Minute Blueprint Mock Test",
+      "url": "/?tab=test_series"
+    },
+    {
+      "name": "Daily Quiz Challenge",
+      "short_name": "Daily Quiz",
+      "description": "Daily 5 Question Haj Scenario Challenge",
+      "url": "/?tab=daily_quiz"
+    }
+  ]
+}

@@ -19,6 +19,8 @@ import {
   FileCheck2,
   Database,
   BarChart2,
+  Download,
+  Smartphone,
 } from 'lucide-react';
 import { LanguageCode, UserRole } from '../types';
 import { getTranslation } from '../i18n/translations';
@@ -30,6 +32,7 @@ interface DesktopSidebarProps {
   role: UserRole;
   onOpenAdminLogin?: () => void;
   onLogoutAdmin?: () => void;
+  onOpenInstallModal?: () => void;
 }
 
 export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
@@ -39,6 +42,7 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
   role,
   onOpenAdminLogin,
   onLogoutAdmin,
+  onOpenInstallModal,
 }) => {
   const isExamPortal = currentTab === 'exam_portal';
 
@@ -140,6 +144,31 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
 
       {/* Bottom Staff / Admin Action Area */}
       <div className="pt-3 mt-auto border-t border-slate-200 dark:border-slate-800 space-y-2">
+        {/* PWA App Install Banner */}
+        {onOpenInstallModal && (
+          <button
+            onClick={onOpenInstallModal}
+            className="w-full text-left p-3 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-950/40 dark:to-teal-950/40 border border-emerald-200/80 dark:border-emerald-800/60 hover:border-emerald-400 dark:hover:border-emerald-600 transition group cursor-pointer shadow-xs"
+          >
+            <div className="flex items-center gap-2 mb-1">
+              <div className="w-7 h-7 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-xs">
+                <Download size={14} className="stroke-[2.5]" />
+              </div>
+              <div>
+                <div className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition">
+                  Install Web App
+                </div>
+                <div className="text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold">
+                  100% Offline Safe
+                </div>
+              </div>
+            </div>
+            <div className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight">
+              Get 1-click home screen access & full screen CBT mode.
+            </div>
+          </button>
+        )}
+
         {role === 'admin' ? (
           <button
             onClick={onLogoutAdmin}

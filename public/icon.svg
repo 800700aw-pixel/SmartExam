@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b" />
+      <stop offset="50%" stop-color="#047857" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="50%" stop-color="#eab308" />
+      <stop offset="100%" stop-color="#ca8a04" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  
+  <!-- App Background -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)" />
+  
+  <!-- Outer Ring Accent -->
+  <circle cx="256" cy="256" r="210" fill="none" stroke="url(#goldGrad)" stroke-width="6" opacity="0.3" stroke-dasharray="16 8"/>
+  
+  <!-- Holy Kaaba Graphic -->
+  <g filter="url(#shadow)">
+    <!-- Base Cube -->
+    <rect x="156" y="146" width="200" height="200" rx="16" fill="#18181b" stroke="#27272a" stroke-width="4"/>
+    <!-- Kiswa Gold Band -->
+    <rect x="156" y="180" width="200" height="28" fill="url(#goldGrad)"/>
+    <!-- Door Accent -->
+    <rect x="236" y="240" width="40" height="85" rx="6" fill="url(#goldGrad)"/>
+  </g>
+  
+  <!-- CBT / Pen / Shield Badge -->
+  <circle cx="360" cy="360" r="54" fill="#047857" stroke="#ffffff" stroke-width="6" filter="url(#shadow)"/>
+  <path d="M345 360 L356 371 L379 348" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Text Label -->
+  <text x="256" y="420" text-anchor="middle" fill="#fde047" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="36" letter-spacing="4">CBT-SHI</text>
+  <text x="256" y="455" text-anchor="middle" fill="#a7f3d0" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="20" letter-spacing="2">HAJ TRAINER</text>
+</svg>

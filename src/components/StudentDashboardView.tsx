@@ -12,6 +12,8 @@ import {
   CheckCircle2,
   FileSpreadsheet,
   Award,
+  Download,
+  Smartphone,
 } from 'lucide-react';
 import { Exam, PerformanceSummary, LanguageCode, DailyQuiz } from '../types';
 import { dbStore } from '../services/dbStore';
@@ -29,6 +31,7 @@ interface StudentDashboardViewProps {
   onNavigateTab?: (tab: string) => void;
   onSelectTab?: (tab: string) => void;
   language: LanguageCode;
+  onOpenInstallModal?: () => void;
 }
 
 export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
@@ -43,6 +46,7 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
   onNavigateTab,
   onSelectTab,
   language,
+  onOpenInstallModal,
 }) => {
   const handleEnterExam = (id: string = 'exam_shi') => {
     if (onEnterExamPortal) {
@@ -211,6 +215,16 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
                 <BookOpen size={14} className="text-emerald-400" />
                 <span>Browse 8 Modules Syllabus & Notes</span>
               </button>
+
+              {onOpenInstallModal && (
+                <button
+                  onClick={onOpenInstallModal}
+                  className="w-full bg-emerald-800/80 hover:bg-emerald-700 text-emerald-100 font-bold text-xs py-2.5 px-4 rounded-xl border border-emerald-500/50 transition flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+                >
+                  <Download size={14} className="text-amber-300 stroke-[2.5]" />
+                  <span>📲 Install App on Phone / PC (ऑफलाइन ऐप)</span>
+                </button>
+              )}
             </div>
           </div>
         </div>
