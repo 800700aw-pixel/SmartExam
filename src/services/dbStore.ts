@@ -443,7 +443,11 @@ class DatabaseStore {
   }
 
   getTestById(id: string): Test | undefined {
-    return this.db.tests.find((t) => t.id === id);
+    let test = this.db.tests.find((t) => t.id === id);
+    if (!test && (id === 'test_shi_cbt_170' || id === 'test_shi_cbt_mock_1')) {
+      test = this.db.tests.find((t) => t.id === 'test_shi_cbt_mock_1' || t.id === 'test_shi_cbt_170') || this.db.tests.find((t) => t.exam_id === 'exam_shi');
+    }
+    return test;
   }
 
   saveTest(testData: Partial<Test>): Test {

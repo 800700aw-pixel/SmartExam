@@ -161,26 +161,26 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
               </div>
 
               <p className="text-sm sm:text-base text-emerald-100/90 leading-relaxed max-w-2xl font-light">
-                Comprehensive training & CBT preparation workspace featuring <strong className="font-semibold text-white">{totalQuestionsCount}+ high-yield scenario MCQs</strong>, 8 syllabus modules, instant bilingual solutions, and 170-Marks official blueprint mock tests.
+                Official online Computer Based Test (CBT) simulator for State Haj Inspector (SHI) &amp; State Haj Trainer candidates. Featuring the official <strong className="font-semibold text-white">170-Marks Full CBT Mock Test</strong> (60 Questions | 120 Minutes) with bilingual EN/HI support, timer countdown, and 60-question interactive palette.
               </p>
 
               {/* KPI Counters Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1 max-w-2xl">
                 <div className="bg-emerald-900/60 backdrop-blur-sm border border-emerald-700/60 rounded-2xl p-3.5 text-center shadow-inner">
-                  <div className="text-2xl font-bold font-mono text-amber-300">{totalQuestionsCount}+</div>
-                  <div className="text-[11px] font-medium text-emerald-200">Curated MCQs</div>
-                </div>
-                <div className="bg-emerald-900/60 backdrop-blur-sm border border-emerald-700/60 rounded-2xl p-3.5 text-center shadow-inner">
-                  <div className="text-2xl font-bold font-mono text-white">8</div>
-                  <div className="text-[11px] font-medium text-emerald-200">Core Modules</div>
-                </div>
-                <div className="bg-emerald-900/60 backdrop-blur-sm border border-emerald-700/60 rounded-2xl p-3.5 text-center shadow-inner">
                   <div className="text-2xl font-bold font-mono text-amber-300">170 M</div>
-                  <div className="text-[11px] font-medium text-emerald-200">CBT Pattern (60 Qs)</div>
+                  <div className="text-[11px] font-medium text-emerald-200">Total Marks</div>
+                </div>
+                <div className="bg-emerald-900/60 backdrop-blur-sm border border-emerald-700/60 rounded-2xl p-3.5 text-center shadow-inner">
+                  <div className="text-2xl font-bold font-mono text-white">60 Qs</div>
+                  <div className="text-[11px] font-medium text-emerald-200">Full CBT Test</div>
+                </div>
+                <div className="bg-emerald-900/60 backdrop-blur-sm border border-emerald-700/60 rounded-2xl p-3.5 text-center shadow-inner">
+                  <div className="text-2xl font-bold font-mono text-amber-300">120 Min</div>
+                  <div className="text-[11px] font-medium text-emerald-200">Exam Timer</div>
                 </div>
                 <div className="bg-emerald-900/60 backdrop-blur-sm border border-emerald-700/60 rounded-2xl p-3.5 text-center shadow-inner">
                   <div className="text-2xl font-bold font-mono text-white">EN • HI</div>
-                  <div className="text-[11px] font-medium text-emerald-200">Bilingual Support</div>
+                  <div className="text-[11px] font-medium text-emerald-200">Bilingual Mode</div>
                 </div>
               </div>
             </div>
@@ -190,64 +190,54 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
               <div className="text-xs font-bold text-amber-300 uppercase tracking-wider flex items-center justify-between pb-1 border-b border-emerald-700/50">
                 <span className="flex items-center gap-1.5">
                   <Zap size={14} className="text-amber-400" />
-                  Quick Launch Actions
+                  Direct CBT Exam Launch
                 </span>
-                <span className="text-[10px] bg-amber-400/20 text-amber-300 px-2 py-0.5 rounded-full font-extrabold border border-amber-400/30">
-                  Direct Mock Test Ready
+                <span className="text-[10px] bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full font-extrabold">
+                  Official Test
                 </span>
               </div>
 
               {/* Direct Mock Test Button - Highlighted */}
               <button
                 onClick={() => handleTestLaunch('test_shi_cbt_170')}
-                className="w-full bg-gradient-to-r from-amber-400 via-amber-500 to-amber-400 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold text-sm py-3.5 px-4 rounded-xl shadow-lg hover:shadow-xl transition flex items-center justify-between gap-2 group cursor-pointer active:scale-98"
+                className="w-full bg-gradient-to-r from-amber-400 via-amber-500 to-amber-400 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold text-sm py-4 px-4 rounded-xl shadow-lg hover:shadow-xl transition flex items-center justify-between gap-2 group cursor-pointer active:scale-98 border-2 border-amber-300"
               >
-                <div className="flex items-center gap-2">
-                  <Clock size={18} className="text-slate-950 stroke-[2.5]" />
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-lg bg-slate-950 text-amber-400 flex items-center justify-center font-bold shrink-0">
+                    <Clock size={20} className="stroke-[2.5]" />
+                  </div>
                   <div className="text-left leading-tight">
-                    <div>Direct Mock Test (170 Marks)</div>
-                    <div className="text-[10px] font-bold text-slate-800 opacity-90 font-sans">
-                      120 Min • 60 Qs • Real CBT Pattern
+                    <div className="text-sm font-extrabold">▶ Start 170-Marks Mock Test</div>
+                    <div className="text-[11px] font-bold text-slate-800 opacity-95 font-sans mt-0.5">
+                      State Haj Inspector (SHI) CBT Test (60 Qs)
                     </div>
                   </div>
                 </div>
-                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform stroke-[2.5]" />
+                <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform stroke-[2.5]" />
+              </button>
+
+              {/* View All Mock Tests & Test Series Page */}
+              <button
+                onClick={() => handleTabChange('test_series')}
+                className="w-full bg-emerald-950/90 hover:bg-emerald-900 text-emerald-200 hover:text-white font-bold text-xs py-3 px-4 rounded-xl border border-emerald-600/60 transition flex items-center justify-between gap-2 cursor-pointer shadow-sm"
+              >
+                <div className="flex items-center gap-2">
+                  <FileSpreadsheet size={15} className="text-amber-400" />
+                  <span>View All Mock Tests &amp; Sectional CBTs</span>
+                </div>
+                <ArrowRight size={14} className="text-amber-400" />
               </button>
 
               {/* Enter Dedicated Exam Portal Button */}
               <button
                 onClick={() => handleEnterExam('exam_shi')}
-                className="w-full bg-white/15 hover:bg-white/25 text-white font-bold text-xs py-3 px-4 rounded-xl border border-white/20 transition flex items-center justify-between gap-2 group cursor-pointer"
+                className="w-full bg-white/15 hover:bg-white/25 text-white font-bold text-xs py-2.5 px-4 rounded-xl border border-white/20 transition flex items-center justify-between gap-2 group cursor-pointer"
               >
                 <div className="flex items-center gap-2">
-                  <Sparkles size={15} className="text-emerald-300" />
-                  <span>Enter Dedicated Exam Portal</span>
+                  <Sparkles size={14} className="text-emerald-300" />
+                  <span>Exam Details &amp; Syllabus Portal</span>
                 </div>
-                <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-              </button>
-
-              {/* All Mock Tests & Test Series Page */}
-              <button
-                onClick={() => handleTabChange('test_series')}
-                className="w-full bg-emerald-950/80 hover:bg-emerald-950 text-emerald-200 hover:text-white font-semibold text-xs py-2.5 px-4 rounded-xl border border-emerald-700/60 transition flex items-center justify-between gap-2 cursor-pointer"
-              >
-                <div className="flex items-center gap-2">
-                  <FileSpreadsheet size={14} className="text-amber-400" />
-                  <span>View All 23+ Mock Tests &amp; CBT Series</span>
-                </div>
-                <span className="text-[10px] bg-emerald-800 text-emerald-200 px-1.5 py-0.5 rounded font-mono">23 Tests</span>
-              </button>
-
-              {/* 8 Modules Syllabus & Practice */}
-              <button
-                onClick={() => handleTabChange('practice')}
-                className="w-full bg-emerald-950/60 hover:bg-emerald-950 text-emerald-300 font-semibold text-xs py-2.5 px-4 rounded-xl border border-emerald-800/50 transition flex items-center justify-between gap-2 cursor-pointer"
-              >
-                <div className="flex items-center gap-2">
-                  <BookOpen size={14} className="text-emerald-400" />
-                  <span>Interactive Practice (793+ Qs)</span>
-                </div>
-                <span className="text-[10px] text-emerald-400 font-bold">Instant Sol.</span>
+                <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
               </button>
 
               {onOpenInstallModal && (
@@ -413,55 +403,41 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
             </button>
           </div>
 
-          {/* Quick Action Practice Builder Launch */}
-          <div className="bg-[var(--cream-card)] rounded-2xl border border-[var(--mist)] p-6 shadow-sm">
-            <div className="flex items-center justify-between mb-4">
-              <div>
-                <h3 className="text-base font-serif font-bold text-[var(--bark)] flex items-center gap-2">
-                  <Target className="text-[var(--sage)]" size={20} />
-                  <span>Topic-wise Practice Mode</span>
+          {/* Spotlight: Official 170-Marks CBT Mock Test (As shown in user image) */}
+          <div className="bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 text-white rounded-2xl border-2 border-amber-400/80 p-6 shadow-xl relative overflow-hidden space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-emerald-800/80 pb-4">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-extrabold bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                    ★ Official Blueprint CBT Test
+                  </span>
+                  <span className="text-xs text-amber-300 font-mono font-bold">120 Mins • 170 Marks • 60 Qs</span>
+                </div>
+                <h3 className="text-lg sm:text-xl font-serif font-extrabold text-white">
+                  State Haj Inspector (SHI) Official CBT Mock Test — 170 Marks
                 </h3>
-                <p className="text-xs text-[var(--bark-muted)] mt-0.5">
-                  Select subjects and topics to practice questions with instant solutions.
-                </p>
               </div>
               <button
-                onClick={handlePracticeLaunch}
-                className="bg-[var(--sage)] hover:bg-[var(--sage-dark)] text-white font-semibold text-xs px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-1.5 transition"
+                onClick={() => handleTestLaunch('test_shi_cbt_170')}
+                className="bg-gradient-to-r from-amber-400 via-amber-500 to-amber-400 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold text-sm px-6 py-3 rounded-xl shadow-lg transition flex items-center justify-center gap-2 shrink-0 active:scale-95"
               >
-                <span>Launch Builder</span>
-                <Zap size={14} />
+                <span>▶ Start Mock Test Now</span>
+                <ArrowRight size={16} className="stroke-[2.5]" />
               </button>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div
-                onClick={handlePracticeLaunch}
-                className="p-3 bg-[var(--mist-light)] rounded-xl border border-[var(--mist)] hover:border-[var(--sage)] cursor-pointer transition text-center"
-              >
-                <div className="text-xs font-bold text-[var(--bark)]">Practice Mode</div>
-                <div className="text-[10px] text-[var(--bark-muted)] mt-0.5">Instant Explanation</div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              <div className="bg-white/10 rounded-xl p-3 border border-white/10">
+                <div className="text-xs font-bold text-amber-300">Section A: Fact-Based</div>
+                <div className="text-[11px] text-slate-300 mt-0.5">35 Questions × 2 Marks = 70 Marks (Haj Policy, Meeqat, Acts)</div>
               </div>
-              <div
-                onClick={handlePracticeLaunch}
-                className="p-3 bg-[var(--mist-light)] rounded-xl border border-[var(--mist)] hover:border-[var(--sage)] cursor-pointer transition text-center"
-              >
-                <div className="text-xs font-bold text-[var(--bark)]">Exam Mode</div>
-                <div className="text-[10px] text-[var(--bark-muted)] mt-0.5">Timed Practice</div>
+              <div className="bg-white/10 rounded-xl p-3 border border-white/10">
+                <div className="text-xs font-bold text-emerald-300">Section B: Case Scenarios</div>
+                <div className="text-[11px] text-slate-300 mt-0.5">25 Questions × 4 Marks = 100 Marks (Crisis, Triage, Tasreeh)</div>
               </div>
-              <div
-                onClick={() => handleTabChange('wrong_questions')}
-                className="p-3 bg-[var(--mist-light)] rounded-xl border border-[var(--mist)] hover:border-[var(--clay)] cursor-pointer transition text-center"
-              >
-                <div className="text-xs font-bold text-[var(--clay)]">Weak Area Mode</div>
-                <div className="text-[10px] text-[var(--bark-muted)] mt-0.5">Focus Mistakes</div>
-              </div>
-              <div
-                onClick={() => handleTabChange('bookmarks')}
-                className="p-3 bg-[var(--mist-light)] rounded-xl border border-[var(--mist)] hover:border-[var(--sage)] cursor-pointer transition text-center"
-              >
-                <div className="text-xs font-bold text-[var(--sage)]">Revision Mode</div>
-                <div className="text-[10px] text-[var(--bark-muted)] mt-0.5">Bookmarked Qs</div>
+              <div className="bg-white/10 rounded-xl p-3 border border-white/10">
+                <div className="text-xs font-bold text-teal-300">Real Exam Controls</div>
+                <div className="text-[11px] text-slate-300 mt-0.5">1-60 Palette • Bilingual EN/HI • No Negative Marking</div>
               </div>
             </div>
           </div>
@@ -471,7 +447,7 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
             <div className="flex items-center justify-between">
               <h3 className="text-base font-serif font-bold text-[var(--bark)] flex items-center gap-2">
                 <Sparkles className="text-[var(--clay)]" size={19} />
-                <span>Recommended CBT Mock Tests for CBT-SHI & Haj Trainer</span>
+                <span>All CBT Mock Tests for State Haj Inspector</span>
               </h3>
               <button
                 onClick={() => handleTabChange('test_series')}
@@ -482,49 +458,74 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
             </div>
 
             <div className="space-y-3">
-              {/* Test 1 */}
-              <div className="p-4 rounded-xl border border-[var(--mist)] hover:border-[var(--sage)] transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--mist-light)]">
+              {/* Test 1 - Full 170M */}
+              <div className="p-4 rounded-xl border-2 border-amber-400/50 hover:border-amber-500 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--mist-light)] shadow-sm">
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-[10px] font-extrabold bg-amber-500/20 text-amber-800 dark:text-amber-300 px-2 py-0.5 rounded border border-amber-400/40">
-                      OFFICIAL BLUEPRINT
+                      OFFICIAL 170 MARKS
                     </span>
                     <span className="text-xs text-[var(--bark-muted)] font-mono">120 Mins • 170 Marks • 60 Qs</span>
                   </div>
                   <h4 className="font-serif font-bold text-sm text-[var(--bark)] mt-1">
-                    CBT-SHI Official Full Mock Test (Circular No. 07)
+                    State Haj Inspector (SHI) Official CBT Mock Test — 170 Marks
                   </h4>
                   <p className="text-xs text-[var(--bark-muted)] mt-0.5">
-                    Section A (40 Qs × 2 Marks = 80 M) + Section B (20 Qs × 4 Marks = 80 M) with exact negative marking.
+                    Section A (35 Qs × 2M = 70M) + Section B (25 Qs × 4M = 100M). Starts with Tasreeh capacity and official policy questions.
                   </p>
                 </div>
                 <button
                   onClick={() => handleTestLaunch('test_shi_cbt_170')}
+                  className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs px-5 py-2.5 rounded-xl shrink-0 transition shadow flex items-center justify-center gap-1.5"
+                >
+                  <span>Start Test</span>
+                  <ArrowRight size={14} className="stroke-[2.5]" />
+                </button>
+              </div>
+
+              {/* Test 2 - Section B Scenario */}
+              <div className="p-4 rounded-xl border border-[var(--mist)] hover:border-[var(--sage)] transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--mist-light)]">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-extrabold bg-[var(--sage)]/15 text-[var(--sage-dark)] px-2 py-0.5 rounded">
+                      SECTION B SCENARIOS
+                    </span>
+                    <span className="text-xs text-[var(--bark-muted)] font-mono">60 Mins • 100 Marks • 25 Qs</span>
+                  </div>
+                  <h4 className="font-serif font-bold text-sm text-[var(--bark)] mt-1">
+                    CBT SHI Case Scenarios &amp; Crisis Management Test (100 Marks)
+                  </h4>
+                  <p className="text-xs text-[var(--bark-muted)] mt-0.5">
+                    Mina fire drill, heat exhaustion triage, lost pilgrim tracing &amp; elderly support management (4 Marks each).
+                  </p>
+                </div>
+                <button
+                  onClick={() => handleTestLaunch('test_shi_cbt_mock_2')}
                   className="bg-[var(--sage)] hover:bg-[var(--sage-dark)] text-white font-bold text-xs px-4 py-2 rounded-xl shrink-0 transition"
                 >
                   Start Test
                 </button>
               </div>
 
-              {/* Test 2 */}
+              {/* Test 3 - Section A Fact-Based */}
               <div className="p-4 rounded-xl border border-[var(--mist)] hover:border-[var(--sage)] transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--mist-light)]">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-extrabold bg-[var(--sage)]/15 text-[var(--sage-dark)] px-2 py-0.5 rounded">
-                      SECTION B SCENARIO
+                    <span className="text-[10px] font-extrabold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded">
+                      SECTION A FACTS
                     </span>
-                    <span className="text-xs text-[var(--bark-muted)] font-mono">45 Mins • 80 Marks • 20 Qs</span>
+                    <span className="text-xs text-[var(--bark-muted)] font-mono">60 Mins • 70 Marks • 35 Qs</span>
                   </div>
                   <h4 className="font-serif font-bold text-sm text-[var(--bark)] mt-1">
-                    Case Studies, Conflict Resolution & Medical Scenarios
+                    CBT SHI Fact-Based Policy &amp; Guidelines Rapid Test (70 Marks)
                   </h4>
                   <p className="text-xs text-[var(--bark-muted)] mt-0.5">
-                    Mina fire drill, heat exhaustion triage, lost pilgrim tracing & elderly support management.
+                    High-yield policy rules, Haj Committee Act 2002, 1:150 deputation ratio, quota percentages, and health norms.
                   </p>
                 </div>
                 <button
-                  onClick={() => handleTestLaunch('test_shi_scenario_1')}
-                  className="bg-[var(--sage)] hover:bg-[var(--sage-dark)] text-white font-bold text-xs px-4 py-2 rounded-xl shrink-0 transition"
+                  onClick={() => handleTestLaunch('test_shi_cbt_mock_3')}
+                  className="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs px-4 py-2 rounded-xl shrink-0 transition"
                 >
                   Start Test
                 </button>
