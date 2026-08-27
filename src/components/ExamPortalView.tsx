@@ -203,6 +203,7 @@ interface ExamPortalViewProps {
   onStartTest: (testId: string) => void;
   onStartCustomCBT?: (cbtExam: GeneratedCBTExam) => void;
   userRole?: string;
+  initialSubTab?: 'interactive_practice' | 'mock_tests' | 'syllabus' | 'performance';
 }
 
 export const ExamPortalView: React.FC<ExamPortalViewProps> = ({
@@ -213,10 +214,11 @@ export const ExamPortalView: React.FC<ExamPortalViewProps> = ({
   onStartTest,
   onStartCustomCBT,
   userRole = 'student',
+  initialSubTab = 'mock_tests',
 }) => {
   const [activeSubTab, setActiveSubTab] = useState<
     'interactive_practice' | 'mock_tests' | 'syllabus' | 'performance'
-  >('interactive_practice');
+  >(initialSubTab);
 
   const [isGeneratingCBT, setIsGeneratingCBT] = useState(false);
 

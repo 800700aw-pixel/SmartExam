@@ -24,7 +24,7 @@ import { AdminLoginModal } from './components/AdminLoginModal';
 import { AdminSecuritySettings } from './components/AdminSecuritySettings';
 import { AppInstallModal } from './components/AppInstallModal';
 import { AdminAuthService } from './services/adminAuth';
-import { GeneratedCBTExam } from './services/cbtEngine';
+import { GeneratedCBTExam, generateOfficialSHICBTTest } from './services/cbtEngine';
 
 import { LanguageCode, UserRole, PracticeMode, TestAttempt } from './types';
 import { dbStore } from './services/dbStore';
@@ -189,6 +189,16 @@ export default function App() {
   };
 
   const handleStartTest = (testId: string) => {
+    if (
+      testId === 'test_shi_cbt_170' ||
+      testId === 'test_shi_cbt_mock_1' ||
+      testId === 'test_shi_official_cbt_170'
+    ) {
+      const generated = generateOfficialSHICBTTest();
+      setActiveCustomCBT(generated);
+      setActiveTestId(generated.test.id);
+      return;
+    }
     setActiveCustomCBT(null);
     setActiveTestId(testId);
   };

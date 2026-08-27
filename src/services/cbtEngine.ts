@@ -106,9 +106,15 @@ export function generateOfficialSHICBTTest(): GeneratedCBTExam {
   const scenarioPool = Array.from(scenarioMap.values());
   const factPool = ALL_SHI_PART1_QUESTIONS.filter((q) => !scenarioMap.has(q.id));
 
-  // 2. Randomly select 35 Fact questions (No negative marking)
-  const shuffledFacts = shuffleArray(factPool);
-  const selectedFacts = shuffledFacts.slice(0, 35).map((q) => ({
+  // 2. Randomly select 35 Fact questions (No negative marking) - with q_shi_115 as the first question
+  const specificTopFact = factPool.find((q) => q.id === 'q_shi_115');
+  const remainingFacts = factPool.filter((q) => q.id !== 'q_shi_115');
+  const shuffledFacts = shuffleArray(remainingFacts);
+  const selectedFactsRaw = specificTopFact
+    ? [specificTopFact, ...shuffledFacts.slice(0, 34)]
+    : shuffledFacts.slice(0, 35);
+
+  const selectedFacts = selectedFactsRaw.map((q) => ({
     ...q,
     marks: 2,
     negative_marks: 0,
